@@ -1,11 +1,13 @@
-/* TradeSizer v4.0.86 - GitHub Pages Offline PWA Service Worker */
-const CACHE_NAME = 'tradesizer-pwa-shell-v86';
+/* TradeSizer v4.0.87 - GitHub Pages Offline PWA Service Worker */
+const CACHE_NAME = 'tradesizer-pwa-shell-v87';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-192-maskable.png',
+  './icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {
