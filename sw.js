@@ -1,5 +1,5 @@
-/* TradeSizer v4.0.85 - GitHub Pages Offline PWA Service Worker */
-const CACHE_NAME = 'tradesizer-pwa-shell-v85';
+/* TradeSizer v4.0.86 - GitHub Pages Offline PWA Service Worker */
+const CACHE_NAME = 'tradesizer-pwa-shell-v86';
 const CORE_ASSETS = [
   './',
   './index.html',
