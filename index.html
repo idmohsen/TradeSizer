@@ -1,7 +1,22 @@
 <!DOCTYPE html>
-<!-- TradeSizer v4.0.84 | Copyright (c) 2026 Mohsen Mirhaj (@idmohsen). All Rights Reserved. -->
+<!-- TradeSizer v4.0.85 | Copyright (c) 2026 Mohsen Mirhaj (@idmohsen). All Rights Reserved. -->
 <html lang="en" dir="ltr">
 <head>
+  <!-- Google tag (gtag.js) — TradeSizer GA4 (Anonymous Usage & Retention Analytics) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T89EDREV7M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T89EDREV7M', { anonymize_ip: true });
+    window.tsTrackEvent = function (name, params) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, params || {});
+        }
+      } catch (e) {}
+    };
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#080B10" />
@@ -26954,11 +26969,11 @@
       let deferredPrompt = null;
       let swRegistered = false;
       let shellCached = false;
-      const CACHE_NAME = 'tradesizer-pwa-shell-v84';
+      const CACHE_NAME = 'tradesizer-pwa-shell-v85';
 
       const SW_SOURCE_CODE = [
-        "/* TradeSizer v4.0.84 - GitHub Pages Offline PWA Service Worker */",
-        "const CACHE_NAME = 'tradesizer-pwa-shell-v84';",
+        "/* TradeSizer v4.0.85 - GitHub Pages Offline PWA Service Worker */",
+        "const CACHE_NAME = 'tradesizer-pwa-shell-v85';",
         "const CORE_ASSETS = [",
         "  './',",
         "  './index.html',",
@@ -36418,7 +36433,7 @@
             : ('Open ' + ex.nameEn + ' signup page');
 
           return `
-            <article class="rec-ex-card" style="--ex-brand:${ex.color};--ex-glow:${ex.glow};">
+            <article class="rec-ex-card" data-rec-ex="${escapeHtml(ex.id)}" data-rec-group="${escapeHtml(ex.group)}" style="--ex-brand:${ex.color};--ex-glow:${ex.glow};">
               <div>
                 <div class="rec-ex-card-top">
                   <a href="${escapeHtml(ex.signupUrl)}" target="_blank" rel="noopener noreferrer" class="rec-ex-logo-link" title="${escapeHtml(logoTitle)}" aria-label="${escapeHtml(logoTitle)}">
@@ -37923,7 +37938,7 @@
             </div>
             <div class="privacy-trust-box">
               <strong>🔒 شفافیت حریم خصوصی و پردازش کاملاً محلی:</strong>
-              تمامی داده‌های موجودی، تنظیمات صرافی و ژورنال معاملاتی شما منحصراً در حافظه محلی مرورگر خودتان (<span class="mono">localStorage</span>) ذخیره می‌شود و هیچ سروری از طرف تریدسایزر اطلاعات شخصی شما را دریافت یا ذخیره نمی‌کند (تنها هنگام انتخاب ارز، قیمت عمومی بازار از APIهای عمومی استعلام می‌شود).
+              تمامی داده‌های موجودی، مبلغ ریسک، تنظیمات صرافی و ژورنال معاملاتی شما منحصراً در حافظه محلی مرورگر خودتان (<span class="mono">localStorage</span>) ذخیره می‌شود و هرگز به هیچ سروری ارسال نمی‌گردد (تنها قیمت عمومی بازار از APIهای عمومی استعلام می‌شود و آمار بازدید کاملاً ناشناس از طریق Google Analytics صرفاً برای بهبود کیفیت ابزار ثبت می‌گردد).
             </div>
           </div>
         `;
@@ -37980,7 +37995,7 @@
             </div>
             <div class="privacy-trust-box">
               <strong>🔒 Local-First Privacy Transparency:</strong>
-              All wallet figures, custom exchange rates, and trade journal entries are stored strictly in your own browser (<span class="mono">localStorage</span>). TradeSizer collects zero personal data on any server (only public market prices are fetched from third-party price APIs when a ticker is selected).
+              All wallet figures, risk inputs, custom exchange rates, and trade journal entries remain strictly on your device (<span class="mono">localStorage</span>) and are never sent to any server. Only public market tickers are fetched from exchange price APIs, alongside anonymous aggregate usage analytics (Google Analytics) to improve app quality.
             </div>
           </div>
         `;
@@ -40726,14 +40741,17 @@
       // Export & Save Buttons
       document.getElementById('btn-copy-telegram').addEventListener('click', function () {
         if (!window.__latestResult) { showToast(t('toastCompleteFirst')); return; }
+        if (typeof window.tsTrackEvent === 'function') window.tsTrackEvent('export_action', { action_type: 'telegram_report', market_mode: isSpotMode() ? 'SPOT' : 'FUTURES', lang: state.lang });
         copyTextToClipboard(buildTelegramReportText(window.__latestResult), t('toastTgCopied'));
       });
       document.getElementById('btn-download-png').addEventListener('click', function () {
         if (!window.__latestResult) { showToast(t('toastCompleteFirst')); return; }
+        if (typeof window.tsTrackEvent === 'function') window.tsTrackEvent('export_action', { action_type: 'png_card', market_mode: isSpotMode() ? 'SPOT' : 'FUTURES', lang: state.lang });
         downloadSetupCardPNG(window.__latestResult);
       });
       document.getElementById('btn-share-link').addEventListener('click', function () {
         if (!window.__latestResult) { showToast(t('toastCompleteFirst')); return; }
+        if (typeof window.tsTrackEvent === 'function') window.tsTrackEvent('export_action', { action_type: 'share_link', market_mode: isSpotMode() ? 'SPOT' : 'FUTURES', lang: state.lang });
         copyTextToClipboard(encodeSetupLink(), t('toastLinkCopied'));
       });
       function saveCurrentSetupToJournal() {
@@ -40806,6 +40824,7 @@
         if (state.savedSetups.length > 100) state.savedSetups.pop();
         setMenuResumeFooterDismissed(false);
         persistSavedSetups();
+        if (typeof window.tsTrackEvent === 'function') window.tsTrackEvent('export_action', { action_type: 'save_journal', market_mode: isSpSave ? 'SPOT' : 'FUTURES', step_count: state.stepCount, lang: state.lang });
         renderWorkspaceNav();
         showToast(t('toastSaved'));
         return true;
@@ -42171,7 +42190,7 @@
 
       // Expose Modular Testable Core API & Built-in Deterministic Self-Test Runner (Phase 3 Monolith Testability)
       window.TradeSizerCore = {
-        version: '4.0.84',
+        version: '4.0.85',
         math: {
           resolveFuturesRiskTier: resolveFuturesRiskTier,
           computeIsolatedLiqAtLev: computeIsolatedLiqAtLev,
@@ -43202,6 +43221,9 @@
           syncAllDynamicClearButtons();
         };
 
+        let lastTrackedLang = '';
+        let lastTrackedSub = '';
+
         const origApplyLang = applyLanguageAttributes;
         applyLanguageAttributes = function () {
           origApplyLang.apply(this, arguments);
@@ -43211,15 +43233,44 @@
           syncTicketJournalBarUI();
           syncCopyAllOrdersUI();
           enhanceRescueOutputView();
+          if (state.lang && state.lang !== lastTrackedLang) {
+            lastTrackedLang = state.lang;
+            if (typeof window.tsTrackEvent === 'function') {
+              window.tsTrackEvent('language_selected', { ui_lang: state.lang });
+            }
+          }
         };
 
         const origSwitchSub = switchWorkspaceSubView;
-        switchWorkspaceSubView = function () {
+        switchWorkspaceSubView = function (subName) {
           origSwitchSub.apply(this, arguments);
           syncPhase2Labels();
           syncTicketJournalBarUI();
           syncCopyAllOrdersUI();
+          const trackedView = String(subName || state.activeSubView || '');
+          if (trackedView && trackedView !== lastTrackedSub) {
+            lastTrackedSub = trackedView;
+            if (typeof window.tsTrackEvent === 'function') {
+              window.tsTrackEvent('module_view', { module_name: trackedView, ui_lang: state.lang });
+            }
+          }
         };
+
+        // Delegated anonymous click tracking for Recommended Exchange links
+        document.addEventListener('click', function (ev) {
+          const link = ev.target && ev.target.closest ? ev.target.closest('.rec-ex-cta, .rec-ex-logo-link, .rec-ex-name') : null;
+          if (!link) return;
+          const card = link.closest('.rec-ex-card');
+          const exId = card ? (card.getAttribute('data-rec-ex') || 'unknown') : 'unknown';
+          const exGroup = card ? (card.getAttribute('data-rec-group') || 'unknown') : 'unknown';
+          if (typeof window.tsTrackEvent === 'function') {
+            window.tsTrackEvent('exchange_referral_click', {
+              exchange_id: exId,
+              exchange_group: exGroup,
+              ui_lang: state.lang
+            });
+          }
+        });
 
         syncPhase2Labels();
         syncInlineFieldValidation();
