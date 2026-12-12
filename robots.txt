@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://idmohsen.github.io/TradeSizer/sitemap.xml
