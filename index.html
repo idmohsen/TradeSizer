@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- TradeSizer v4.0.87 | Copyright (c) 2026 Mohsen Mirhaj (@idmohsen). All Rights Reserved. -->
+<!-- TradeSizer v4.0.90 | Copyright (c) 2026 Mohsen Mirhaj (@idmohsen). All Rights Reserved. -->
 <html lang="en" dir="ltr">
 <head>
   <!-- Google tag (gtag.js) — TradeSizer GA4 (Anonymous Usage & Retention Analytics) -->
@@ -21477,7 +21477,827 @@
       }
     }
 
-</style>
+
+    /* =========================================================
+       UI POLISH v4.0.88 — INSTAGRAM-STYLE 5-TAB MOBILE BOTTOM BAR
+       (HOME MOVED FROM TOPBAR TO BOTTOM ROW + QUICK TOOLS SHEET)
+       ========================================================= */
+    .mbn-tools-sheet,
+    .mbn-tools-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 1023.98px) {
+      /* Remove hamburger/menu button from topbar on mobile (moved to Home tab in bottom bar) */
+      #ws-btn-menu {
+        display: none !important;
+      }
+
+      /* Always show 5-tab bottom bar on both Home (#screen-menu) and Workspace, like Instagram */
+      #screen-menu.active ~ .mobile-bottom-nav,
+      #screen-workspace.active ~ .mobile-bottom-nav {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 96 !important;
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 2px !important;
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+        background: #0B0F16 !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+        pointer-events: auto !important;
+      }
+
+      /* Safe bottom clearance on Home screen (#screen-menu) so bottom bar never overlaps cards */
+      #screen-menu {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      body.mob-kb-open #screen-menu.active ~ .mobile-bottom-nav,
+      body.mob-kb-open #screen-workspace.active ~ .mobile-bottom-nav,
+      body.tour-running #screen-menu.active ~ .mobile-bottom-nav,
+      body.tour-running #screen-workspace.active ~ .mobile-bottom-nav {
+        display: none !important;
+      }
+
+      .mbn-item {
+        padding: 5px 2px !important;
+        font-size: 9.6px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        transition: color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+      }
+
+      .mbn-item:active {
+        transform: scale(0.95);
+      }
+
+      /* Instagram-style filled Home icon highlight when active */
+      .mbn-item.active[data-mbn="HOME"] .mbn-home-svg path {
+        fill: rgba(52, 232, 158, 0.24);
+      }
+
+      /* Quick Tools Sheet above bottom bar */
+      .mbn-tools-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 94;
+        background: rgba(4, 7, 13, 0.62);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+
+      .mbn-tools-sheet.open {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        z-index: 95;
+        padding: 12px;
+        border-radius: 16px;
+        background: rgba(13, 20, 32, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.65);
+        animation: wsCrumbDropIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .mbn-tool-opt {
+        min-height: 42px;
+        padding: 8px 10px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--text-primary);
+        font-family: var(--font-ui);
+        font-size: 11.5px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        text-align: start;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .mbn-tool-opt:active {
+        transform: scale(0.98);
+      }
+
+      .mbn-tool-opt.active {
+        background: var(--emerald-dim);
+        border-color: var(--emerald-border);
+        color: var(--emerald-bright);
+      }
+    }
+
+  
+    /* =========================================================
+       UI POLISH v4.0.89 — MINIMAL CALCULATOR-POWERED TRADE JOURNAL
+       ========================================================= */
+    .j-card-clean {
+      padding: 12px 13px !important;
+      gap: 9px !important;
+      border-radius: 14px !important;
+      background: rgba(16, 23, 35, 0.90) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    .j-card-metrics-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .j-card-metrics-3 .sm-cell {
+      padding: 7px 8px;
+      border-radius: 9px;
+      background: rgba(7, 12, 20, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+    }
+
+    .sm-sub-tag {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 2px;
+      font-size: 9.4px;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sm-sub-tag.is-muted {
+      color: var(--text-muted);
+    }
+
+    .j-card-note-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(7, 12, 20, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .j-card-note-txt {
+      flex: 1 1 140px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    /* Smart Calculator-Driven Outcome Modal */
+    .jm-smart-card {
+      max-width: 460px !important;
+      padding: 16px 15px 15px !important;
+      border-color: rgba(56, 189, 248, 0.36) !important;
+    }
+
+    .jm-section {
+      margin-bottom: 12px;
+    }
+
+    .jm-sec-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.2px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .jm-step-seg {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .jm-step-btn {
+      min-height: 38px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .jm-step-btn .jm-step-sub {
+      font-family: var(--font-mono);
+      font-size: 9.6px;
+      font-weight: 700;
+      color: var(--text-dim);
+      direction: ltr;
+    }
+
+    .jm-step-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.58);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18);
+    }
+
+    .jm-step-btn.active .jm-step-sub {
+      color: var(--cyan);
+    }
+
+    /* Live Calculator Readout Strip inside Modal */
+    .jm-calc-strip {
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(7, 12, 20, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      text-align: center;
+    }
+
+    .jm-cs-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .jm-cs-k {
+      font-size: 9.4px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .jm-cs-v {
+      font-size: 11.8px;
+      font-weight: 900;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 1-Tap Outcome Scenario Grid */
+    .jm-scen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .jm-scen-btn {
+      min-height: 52px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.032);
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      text-align: start;
+      transition: all 0.16s ease;
+    }
+
+    .jm-scen-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .jm-scen-title {
+      font-size: 11.8px;
+      font-weight: 800;
+      color: #F8FAFC;
+      line-height: 1.3;
+    }
+
+    .jm-scen-sub {
+      font-family: var(--font-mono);
+      font-size: 10.2px;
+      font-weight: 700;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    .jm-scen-btn.active-win {
+      background: rgba(5, 185, 113, 0.18);
+      border-color: var(--emerald-bright);
+    }
+    .jm-scen-btn.active-win .jm-scen-title,
+    .jm-scen-btn.active-win .jm-scen-sub {
+      color: var(--emerald-bright);
+    }
+
+    .jm-scen-btn.active-loss {
+      background: rgba(222, 23, 58, 0.18);
+      border-color: var(--ruby-bright);
+    }
+    .jm-scen-btn.active-loss .jm-scen-title,
+    .jm-scen-btn.active-loss .jm-scen-sub {
+      color: var(--ruby-bright);
+    }
+
+    .jm-scen-btn.active-be {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+    }
+    .jm-scen-btn.active-be .jm-scen-title,
+    .jm-scen-btn.active-be .jm-scen-sub {
+      color: var(--cyan);
+    }
+
+    .jm-scen-btn.active-custom {
+      background: rgba(129, 140, 248, 0.18);
+      border-color: var(--indigo);
+    }
+    .jm-scen-btn.active-custom .jm-scen-title {
+      color: #E0E7FF;
+    }
+
+    .jm-sub-status-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .jm-sub-pill {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .jm-sub-pill.active-open {
+      background: var(--amber-dim);
+      border-color: var(--amber);
+      color: #FCD34D;
+    }
+
+    .jm-sub-pill.active-canceled {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: var(--text-muted);
+      color: #FFFFFF;
+    }
+
+    /* Multi-TP Target Picker Row */
+    .jm-multitp-bar {
+      margin-top: 7px;
+      padding: 8px;
+      border-radius: 10px;
+      background: rgba(5, 185, 113, 0.08);
+      border: 1px solid rgba(52, 232, 158, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .jm-multitp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    /* Custom Exit Input Box */
+    .jm-custom-exit-box {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(129, 140, 248, 0.08);
+      border: 1px solid rgba(129, 140, 248, 0.30);
+    }
+
+    /* Auto-Calculated Result Preview Card */
+    .jm-result-card {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(7, 12, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      margin-bottom: 10px;
+    }
+
+    .jm-result-card.is-win {
+      border-color: rgba(52, 232, 158, 0.40);
+      background: linear-gradient(135deg, rgba(5, 185, 113, 0.12), rgba(7, 12, 22, 0.78));
+    }
+
+    .jm-result-card.is-loss {
+      border-color: rgba(255, 77, 109, 0.40);
+      background: linear-gradient(135deg, rgba(222, 23, 58, 0.12), rgba(7, 12, 22, 0.78));
+    }
+
+    .jm-result-card.is-be {
+      border-color: rgba(56, 189, 248, 0.38);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(7, 12, 22, 0.78));
+    }
+
+    .jm-res-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .jm-res-pnl {
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .jm-res-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+      font-size: 10.6px;
+      color: var(--text-muted);
+    }
+
+    .jm-drawer-toggle {
+      width: 100%;
+      min-height: 34px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .jm-drawer-toggle:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .jm-drawer-body {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(7, 12, 20, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .j-card-metrics-3 {
+        gap: 5px;
+      }
+      .j-card-metrics-3 .sm-cell {
+        padding: 6px 6px;
+      }
+      .jm-scen-btn {
+        min-height: 48px;
+        padding: 7px 8px;
+      }
+      .jm-res-pnl {
+        font-size: 17px;
+      }
+    }
+
+  
+    /* =========================================================
+       UI POLISH v4.0.90 — COMPACT ALL-IN-ONE SETUP EDITOR MODAL
+       (REPLACES CALCULATOR JUMP BUTTON ON JOURNAL CARDS)
+       ========================================================= */
+    .se-full-card {
+      max-width: 500px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100dvh - 22px) !important;
+      border-color: rgba(52, 232, 158, 0.36) !important;
+    }
+
+    .se-sticky-top {
+      flex-shrink: 0;
+      padding: 13px 15px 10px;
+      background: linear-gradient(180deg, rgba(16, 26, 42, 0.99) 0%, rgba(12, 20, 33, 0.98) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      z-index: 3;
+    }
+
+    .se-live-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 9px;
+      padding: 7px 6px;
+      border-radius: 10px;
+      background: rgba(6, 11, 20, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      text-align: center;
+    }
+
+    .se-ls-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .se-ls-k {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .se-ls-v {
+      font-size: 11.4px;
+      font-weight: 900;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .se-status-line {
+      margin-top: 6px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 10.4px;
+      font-weight: 700;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(5, 185, 113, 0.11);
+      border: 1px solid rgba(52, 232, 158, 0.28);
+      color: var(--emerald-bright);
+    }
+
+    .se-status-line.warn {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.36);
+      color: #FCD34D;
+    }
+
+    .se-status-line.err {
+      background: rgba(222, 23, 58, 0.14);
+      border-color: rgba(255, 77, 109, 0.40);
+      color: #FDA4AF;
+    }
+
+    .se-scroll-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .se-group-box {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(7, 12, 22, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .se-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .se-group-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .se-seg-mini {
+      display: flex;
+      gap: 3px;
+      padding: 2px;
+      border-radius: 8px;
+      background: rgba(6, 11, 20, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .se-seg-mini button {
+      flex: 1 1 0%;
+      min-height: 27px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 10.6px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .se-seg-mini button.active {
+      background: rgba(56, 189, 248, 0.17);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #FFFFFF;
+    }
+
+    .se-seg-mini button.active-long {
+      background: rgba(5, 185, 113, 0.22);
+      border-color: var(--emerald-bright);
+      color: var(--emerald-bright);
+    }
+
+    .se-seg-mini button.active-short {
+      background: rgba(222, 23, 58, 0.22);
+      border-color: var(--ruby-bright);
+      color: var(--ruby-bright);
+    }
+
+    .se-field-lbl {
+      font-size: 10.4px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .se-input-shell {
+      min-height: 35px !important;
+      height: 35px;
+      padding: 0 8px !important;
+      border-radius: 9px !important;
+      background: rgba(17, 26, 40, 0.86) !important;
+    }
+
+    .se-input-shell .num-input {
+      font-size: 12.8px !important;
+    }
+
+    .se-input-shell .unit-tag {
+      font-size: 10px !important;
+      margin-left: 4px !important;
+    }
+
+    .se-step-row {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) 74px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .se-step-tag {
+      font-size: 10.6px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .se-tp-row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) 68px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .se-micro-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .se-pill-btn {
+      min-height: 24px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .se-pill-btn:hover {
+      border-color: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    .se-pill-btn.active {
+      background: rgba(52, 232, 158, 0.16);
+      border-color: var(--emerald-border);
+      color: var(--emerald-bright);
+    }
+
+    .se-pill-btn.warn {
+      background: var(--amber-dim);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+    }
+
+    .se-sticky-foot {
+      flex-shrink: 0;
+      padding: 10px 14px 12px;
+      background: rgba(11, 18, 30, 0.99);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .se-adv-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .se-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 10.8px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    @media (max-width: 440px) {
+      .se-live-strip {
+        gap: 3px;
+        padding: 6px 4px;
+      }
+      .se-ls-v {
+        font-size: 10.6px;
+      }
+      .se-step-row {
+        grid-template-columns: 40px minmax(0, 1fr) 68px;
+        gap: 5px;
+      }
+    }
+
+  </style>
 </head>
 <body>
   <div class="calibration-backdrop"></div>
@@ -22564,8 +23384,16 @@
     <div id="mlp-hint" class="mlp-hint"></div>
   </div>
 
-  <!-- Native-Feel Mobile 4-Tab Bottom Navigation Bar (< 1024px) -->
+  <!-- Quick Tools Sheet (Opens from Tools tab on Mobile Bottom Bar) -->
+  <div id="mbn-tools-backdrop" class="mbn-tools-backdrop"></div>
+  <div id="mbn-tools-sheet" class="mbn-tools-sheet" role="menu" aria-label="Tools"></div>
+
+  <!-- Native-Feel Mobile 5-Tab Instagram-Style Bottom Navigation Bar (< 1024px) -->
   <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Primary Navigation">
+    <button type="button" class="mbn-item" data-mbn="HOME">
+      <span class="ts-ico"><svg class="mbn-home-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H15v-6.5h-6v6.5H4.5A1.5 1.5 0 0 1 3 20z"/></svg></span>
+      <span id="mbn-lbl-home">Home</span>
+    </button>
     <button type="button" class="mbn-item active" data-mbn="CALC">
       <span class="ts-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg></span>
       <span id="mbn-lbl-calc">Calculator</span>
@@ -22579,7 +23407,7 @@
       <span class="ts-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg></span>
       <span id="mbn-lbl-rescue">Rescue</span>
     </button>
-    <button type="button" class="mbn-item" data-mbn="MENU">
+    <button type="button" class="mbn-item" data-mbn="TOOLS">
       <span class="ts-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
       <span id="mbn-lbl-tools">Tools</span>
     </button>
@@ -27045,11 +27873,11 @@
       let deferredPrompt = null;
       let swRegistered = false;
       let shellCached = false;
-      const CACHE_NAME = 'tradesizer-pwa-shell-v87';
+      const CACHE_NAME = 'tradesizer-pwa-shell-v90';
 
       const SW_SOURCE_CODE = [
-        "/* TradeSizer v4.0.87 - GitHub Pages Offline PWA Service Worker */",
-        "const CACHE_NAME = 'tradesizer-pwa-shell-v87';",
+        "/* TradeSizer v4.0.90 - GitHub Pages Offline PWA Service Worker */",
+        "const CACHE_NAME = 'tradesizer-pwa-shell-v90';",
         "const CORE_ASSETS = [",
         "  './',",
         "  './index.html',",
@@ -27320,7 +28148,7 @@
       pwaController.syncInstallButtonsUI();
       const menuLblClean = t('mainMenuBtn').replace(/^☰\s*/, '');
       const resetLblClean = t('resetBtn').replace(/^↺\s*/, '');
-      const menuSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></svg>';
+      const menuSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H15v-6.5h-6v6.5H4.5A1.5 1.5 0 0 1 3 20z"/></svg>';
       const eduTourSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.4 4.8 7.8 4.2 4.5 4.2A1.5 1.5 0 0 0 3 5.7v11.1a1.5 1.5 0 0 0 1.5 1.5c3.3 0 5.9.6 7.5 1.7 1.6-1.1 4.2-1.7 7.5-1.7a1.5 1.5 0 0 0 1.5-1.5V5.7a1.5 1.5 0 0 0-1.5-1.5c-3.3 0-5.9.6-7.5 2Z" fill="currentColor" fill-opacity="0.16"/><line x1="12" y1="6.2" x2="12" y2="20"/></svg>';
       const resetSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
 
@@ -27955,12 +28783,14 @@
         bSpot.setAttribute('aria-selected', sp ? 'true' : 'false');
       }
 
+      const lHome = document.getElementById('mbn-lbl-home');
       const lCalc = document.getElementById('mbn-lbl-calc');
       const lSaved = document.getElementById('mbn-lbl-saved');
       const lRes = document.getElementById('mbn-lbl-rescue');
       const lTools = document.getElementById('mbn-lbl-tools');
+      if (lHome) lHome.textContent = isFa ? 'خانه' : 'Home';
       if (lCalc) lCalc.textContent = isFa ? 'محاسبه‌گر' : 'Sizer';
-      if (lSaved) lSaved.textContent = isFa ? 'ژورنال معاملات' : 'Journal';
+      if (lSaved) lSaved.textContent = isFa ? 'ژورنال' : 'Journal';
       if (lRes) lRes.textContent = isFa ? 'نجات' : 'Rescue';
       if (lTools) lTools.textContent = isFa ? 'ابزارها' : 'Tools';
 
@@ -27974,10 +28804,12 @@
       const mbn = document.getElementById('mobile-bottom-nav');
       if (mbn) {
         const curKey = (state.currentScreen === 'MENU')
-          ? 'MENU'
+          ? 'HOME'
           : ((state.activeSubView === 'SIZER' || state.activeSubView === 'SPOT')
               ? 'CALC'
-              : (state.activeSubView === 'SAVED' ? 'SAVED' : (state.activeSubView === 'RESCUE' ? 'RESCUE' : 'MENU')));
+              : (state.activeSubView === 'SAVED'
+                  ? 'SAVED'
+                  : (state.activeSubView === 'RESCUE' ? 'RESCUE' : 'TOOLS')));
         Array.from(mbn.querySelectorAll('.mbn-item')).forEach(function (it) {
           it.classList.toggle('active', it.getAttribute('data-mbn') === curKey);
         });
@@ -28457,6 +29289,7 @@
         state.navHistory = [];
       }
 
+      if (typeof window.__closeMbnToolsSheet === 'function') window.__closeMbnToolsSheet();
       const screens = ['SPLASH', 'LANG', 'MENU', 'WORKSPACE'];
       screens.forEach(function (sc) {
         const el = document.getElementById('screen-' + sc.toLowerCase());
@@ -28526,6 +29359,7 @@
         }
       }
 
+      if (typeof window.__closeMbnToolsSheet === 'function') window.__closeMbnToolsSheet();
       closeCoinDropdown();
       closeCrumbDropdown();
       closeAllMobileModeDropdowns();
@@ -31286,6 +32120,7 @@
 
       // Keep clean price path strictly inside allowed steps (no accidental touch of unreached step)
       const isDeterministicSafeFill = (simState.scenario === 'FILL_1' || simState.scenario === 'FILL_12' || simState.scenario === 'FILL_123' || simState.scenario === 'CHOP_RANGE') && simState.volRegime === 'NORMAL';
+      const tpBeyondP1 = effTp > 0 && (isLong ? (effTp > p1 + tpMargin * 0.5) : (effTp < p1 - tpMargin * 0.5));
       for (let k = 0; k <= SIM_N; k++) {
         let px = prices[k];
         if (unreachedStepPrice > 0) {
@@ -31294,10 +32129,10 @@
         if (isDeterministicSafeFill) {
           if (isLong) {
             px = Math.max(px, finalStop + tpMargin * 0.45);
-            if (k < Math.round(SIM_N * 0.90) && effTp > 0) px = Math.min(px, effTp - tpMargin * 0.25);
+            if (tpBeyondP1 && k < Math.round(SIM_N * 0.90)) px = Math.min(px, effTp - tpMargin * 0.25);
           } else {
             px = Math.min(px, finalStop - tpMargin * 0.45);
-            if (k < Math.round(SIM_N * 0.90) && effTp > 0) px = Math.max(px, effTp + tpMargin * 0.25);
+            if (tpBeyondP1 && k < Math.round(SIM_N * 0.90)) px = Math.max(px, effTp + tpMargin * 0.25);
           }
         }
         prices[k] = px;
@@ -32135,7 +32970,8 @@
           ctx.stroke();
 
           const sign = ex.pnl >= 0 ? '+' : '';
-          const badgeTxt = (isWin ? '🎯 ' : '💥 ') + sign + ex.pnl.toFixed(1) + '$';
+          const pnlDec = Math.abs(ex.pnl) < 10 ? 2 : 1;
+          const badgeTxt = (isWin ? '🎯 ' : '💥 ') + sign + ex.pnl.toFixed(pnlDec) + '$';
           ctx.font = '800 9.5px "JetBrains Mono", monospace';
           const badgeH = 16;
           const bw = ctx.measureText(badgeTxt).width + 10;
@@ -34559,9 +35395,217 @@
         exitPrice: j.exitPrice !== undefined ? String(j.exitPrice) : '',
         pnlUsdt: j.pnlUsdt !== undefined ? String(j.pnlUsdt) : '',
         filledSteps: j.filledSteps !== undefined ? String(j.filledSteps) : String(setupItem.stepCount || 1),
+        actualAvg: j.actualAvg !== undefined ? String(j.actualAvg) : '',
+        actualNotional: j.actualNotional !== undefined ? String(j.actualNotional) : '',
+        exitPreset: j.exitPreset || '',
+        tpHitLevel: j.tpHitLevel || '',
         emotion: j.emotion || '',
         note: j.note || '',
         closedAt: j.closedAt || ''
+      };
+    }
+
+    // Calculator-Powered Trade Model for Journal (Supports both newly saved stepsData & legacy snapshots)
+    function buildJournalTradeModel(item) {
+      const snap = (item && item.snapshot && typeof item.snapshot === 'object') ? item.snapshot : {};
+      const isSpot = Boolean(item.marketType === 'SPOT' || item.tradeType === 'SPOT');
+      const isLong = isSpot ? true : (item.tradeType !== 'SHORT');
+      const usesManualSl = Boolean(isSpot || item.protectionMode === 'CLASSIC_SL' || snap.protectionMode === 'CLASSIC_SL' || item.requiresManualSl);
+      const lev = isSpot ? 1 : Math.max(1, Number(item.execIntLev) || 1);
+      const risk = Math.max(0, toNum(item.riskUsdtStr || snap.riskUsdtStr));
+      const makerFee = Math.max(0, toNum(snap.makerFeeStr !== undefined ? snap.makerFeeStr : state.makerFeeStr)) / 100.0;
+      const takerFee = Math.max(0, toNum(snap.takerFeeStr !== undefined ? snap.takerFeeStr : state.takerFeeStr)) / 100.0;
+      const mmrRate = Math.max(0.0005, toNum(snap.mmrRateStr !== undefined ? snap.mmrRateStr : state.mmrRateStr) / 100.0);
+      const slippage = usesManualSl ? (Math.max(0, toNum(snap.slippageStr !== undefined ? snap.slippageStr : state.slippageStr)) / 100.0) : 0;
+      const tpExitFeeType = (snap.tpExitFeeType || item.tpExitFeeType || 'MAKER') === 'TAKER' ? 'TAKER' : 'MAKER';
+      const tpExitFeeRate = tpExitFeeType === 'TAKER' ? takerFee : makerFee;
+      const tpRemainderMode = (snap.tpRemainderMode || item.tpRemainderMode || 'BE_STOP') === 'OPEN_RUNNER' ? 'OPEN_RUNNER' : 'BE_STOP';
+      const manualAddMargin = Math.max(0, Number(item.manualAddMargin) || 0);
+      const savedStopPx = toNum(item.liqStr || snap.targetLiqStr);
+      const effSlPx = (typeof item.effectiveSl === 'number' && item.effectiveSl > 0)
+        ? item.effectiveSl
+        : (savedStopPx > 0 ? (isLong ? savedStopPx * (1 - slippage) : savedStopPx * (1 + slippage)) : 0);
+
+      const sc = Math.max(1, Math.min(3, parseInt(item.stepCount || snap.stepCount || 1, 10) || 1));
+      const stages = [];
+
+      if (Array.isArray(item.stagesData) && item.stagesData.length >= 1) {
+        item.stagesData.forEach(function (sg, idx) {
+          const stepIdx = sg.stepIndex || (idx + 1);
+          const cumCoins = Math.max(0, Number(sg.cumCoins) || 0);
+          const cumUsdt = Math.max(0, Number(sg.cumUsdt) || 0);
+          const cumAvg = Number(sg.cumAvg) || (cumCoins > 0 ? cumUsdt / cumCoins : toNum(item.avgStr));
+          const cumEntryFee = Math.max(0, Number(sg.cumEntryFee) || (cumUsdt * makerFee));
+          const stageMargin = Math.max(0, Number(sg.stageMargin) || ((stepIdx === sc && manualAddMargin > 0) ? (cumUsdt / lev + manualAddMargin) : (cumUsdt / lev)));
+          const stageStopPx = usesManualSl ? savedStopPx : (Number(sg.stageLiq) || savedStopPx);
+          const stageStopLoss = usesManualSl
+            ? -(cumCoins * Math.abs(cumAvg - (effSlPx || stageStopPx)) + cumEntryFee + (cumCoins * (effSlPx || stageStopPx) * takerFee))
+            : -(stageMargin + cumEntryFee);
+          stages.push({
+            stepIndex: stepIdx,
+            stepPrice: (Array.isArray(item.stepsData) && item.stepsData[idx]) ? Number(item.stepsData[idx].price) : cumAvg,
+            cumAvg: cumAvg,
+            cumCoins: cumCoins,
+            cumUsdt: cumUsdt,
+            cumEntryFee: cumEntryFee,
+            stageMargin: stageMargin,
+            stageStopPrice: stageStopPx,
+            stageStopLoss: stageStopLoss
+          });
+        });
+      } else {
+        // Reconstruct exact per-step stages from snapshot (full backward compatibility for older saved trades!)
+        const rawPrices = [toNum(snap.p1Str), toNum(snap.p2Str), toNum(snap.p3Str)].slice(0, sc);
+        const rawWeights = [toNum(snap.w1Str), toNum(snap.w2Str), toNum(snap.w3Str)].slice(0, sc);
+        const validPrices = rawPrices.length === sc && rawPrices.every(function (p) { return p > 0; });
+        const fallbackAvg = toNum(item.avgStr) || rawPrices[0] || 0;
+        const prices = validPrices ? rawPrices : [fallbackAvg];
+        const effSc = prices.length;
+        const wVals = validPrices
+          ? rawWeights.map(function (w) { return w > 0 ? w : (100 / effSc); })
+          : [100];
+        const wSum = wVals.reduce(function (a, b) { return a + b; }, 0) || 100;
+        const normW = wVals.map(function (w) { return w / wSum; });
+
+        const weightBasis = snap.weightBasis || 'USDT';
+        let coinAlphas;
+        if (weightBasis === 'USDT') {
+          const invSum = normW.reduce(function (acc, u, i) { return acc + (u / prices[i]); }, 0) || 1;
+          coinAlphas = normW.map(function (u, i) { return (u / prices[i]) / invSum; });
+        } else {
+          coinAlphas = normW.slice();
+        }
+
+        const totalQtyEst = (item.qtyNum && item.qtyNum > 0)
+          ? Number(item.qtyNum)
+          : ((item.notionalNum && item.notionalNum > 0 && fallbackAvg > 0)
+              ? (Number(item.notionalNum) / fallbackAvg)
+              : (fallbackAvg > 0 ? (risk * lev / fallbackAvg) : 0));
+
+        let cCoins = 0, cUsdt = 0, cFee = 0;
+        for (let i = 0; i < effSc; i++) {
+          const qi = totalQtyEst * coinAlphas[i];
+          const ni = qi * prices[i];
+          const fr = (i === 0 && snap.step1OrderType === 'MARKET') ? takerFee : makerFee;
+          cCoins += qi;
+          cUsdt += ni;
+          cFee += ni * fr;
+          const sAvg = cCoins > 0 ? (cUsdt / cCoins) : prices[i];
+          const isLast = (i === effSc - 1);
+          const sMargin = isSpot ? cUsdt : ((isLast && manualAddMargin > 0) ? (cUsdt / lev + manualAddMargin) : (cUsdt / lev));
+          const sLev = (!isSpot && sMargin > 0) ? (cUsdt / sMargin) : lev;
+          const sLiq = isSpot ? savedStopPx : computeIsolatedLiqAtLev(sAvg, sLev, isLong ? 'LONG' : 'SHORT', mmrRate, takerFee, cCoins);
+          const sStopPx = usesManualSl ? savedStopPx : (isLast && savedStopPx > 0 ? savedStopPx : sLiq);
+          const sStopLoss = usesManualSl
+            ? -(cCoins * Math.abs(sAvg - (effSlPx || sStopPx)) + cFee + (cCoins * (effSlPx || sStopPx) * takerFee))
+            : -(sMargin + cFee);
+          stages.push({
+            stepIndex: i + 1,
+            stepPrice: prices[i],
+            cumAvg: sAvg,
+            cumCoins: cCoins,
+            cumUsdt: cUsdt,
+            cumEntryFee: cFee,
+            stageMargin: sMargin,
+            stageStopPrice: sStopPx,
+            stageStopLoss: sStopLoss
+          });
+        }
+      }
+
+      // Extract pre-configured Take-Profit target(s) from calculator snapshot
+      const tpMode = (snap.tpMode === 'MULTI' || item.tpMode === 'MULTI') ? 'MULTI' : 'SINGLE';
+      let tpTargets = [];
+      if (Array.isArray(item.tpTargetsData) && item.tpTargetsData.length > 0) {
+        tpTargets = item.tpTargetsData.map(function (tg, idx) {
+          return { index: tg.index || (idx + 1), price: Number(tg.price) || 0, pct: Number(tg.pct) || 0 };
+        }).filter(function (tg) { return tg.price > 0 && tg.pct > 0; });
+      } else if (tpMode === 'MULTI') {
+        [
+          { index: 1, price: toNum(snap.tp1Str), pct: toNum(snap.tp1PctStr) },
+          { index: 2, price: toNum(snap.tp2Str), pct: toNum(snap.tp2PctStr) },
+          { index: 3, price: toNum(snap.tp3Str), pct: toNum(snap.tp3PctStr) }
+        ].forEach(function (tg) {
+          if (tg.price > 0 && tg.pct > 0) tpTargets.push(tg);
+        });
+      } else {
+        const singleTp = toNum(snap.tpPriceStr || (item.tpSummary && String(item.tpSummary).indexOf('TP') === -1 ? item.tpSummary : ''));
+        if (singleTp > 0) tpTargets.push({ index: 1, price: singleTp, pct: 100 });
+      }
+
+      const getStage = function (filledCount) {
+        const idx = Math.max(0, Math.min(stages.length - 1, (parseInt(filledCount, 10) || stages.length) - 1));
+        return stages[idx];
+      };
+
+      const calcNetPnlAtPrice = function (filledCount, exitPx, forceFeeRate) {
+        const stg = getStage(filledCount);
+        if (!stg || !(stg.cumCoins > 0) || !(exitPx > 0)) return 0;
+        const gross = isLong ? stg.cumCoins * (exitPx - stg.cumAvg) : stg.cumCoins * (stg.cumAvg - exitPx);
+        const isAdverse = isLong ? (exitPx < stg.cumAvg) : (exitPx > stg.cumAvg);
+        const exitRate = (typeof forceFeeRate === 'number') ? forceFeeRate : (isAdverse ? takerFee : tpExitFeeRate);
+        const exitFee = stg.cumCoins * exitPx * exitRate;
+        return gross - stg.cumEntryFee - exitFee;
+      };
+
+      const calcTpHitOutcome = function (filledCount, upToTargetIdx) {
+        const stg = getStage(filledCount);
+        if (!stg || !tpTargets.length) return null;
+        if (tpMode !== 'MULTI' || tpTargets.length === 1) {
+          const tpPx = tpTargets[0].price;
+          const net = calcNetPnlAtPrice(filledCount, tpPx, tpExitFeeRate);
+          return { exitPrice: tpPx, netPnl: net, status: Math.abs(net) < 0.02 ? 'BE' : (net > 0 ? 'WIN' : 'LOSS') };
+        }
+        const maxIdx = parseInt(upToTargetIdx, 10) || tpTargets.length;
+        const hitList = tpTargets.slice(0, Math.max(1, Math.min(tpTargets.length, maxIdx)));
+        let mGross = 0, mExitFee = 0, wPriceSum = 0, qClosed = 0, closedPct = 0;
+        hitList.forEach(function (tg) {
+          const frac = Math.max(0, tg.pct) / 100.0;
+          const qSlice = stg.cumCoins * frac;
+          mGross += isLong ? qSlice * (tg.price - stg.cumAvg) : qSlice * (stg.cumAvg - tg.price);
+          mExitFee += qSlice * tg.price * tpExitFeeRate;
+          wPriceSum += qSlice * tg.price;
+          qClosed += qSlice;
+          closedPct += tg.pct;
+        });
+        const closedFrac = Math.min(1, closedPct / 100.0);
+        const remFrac = Math.max(0, 1 - closedFrac);
+        const remBeFee = (remFrac > 0.0005 && tpRemainderMode !== 'OPEN_RUNNER')
+          ? (stg.cumCoins * remFrac * stg.cumAvg * takerFee)
+          : 0;
+        const entryFeeUsed = (remFrac > 0.0005 && tpRemainderMode === 'OPEN_RUNNER')
+          ? (stg.cumEntryFee * closedFrac)
+          : stg.cumEntryFee;
+        const net = mGross - entryFeeUsed - mExitFee - remBeFee;
+        const blendedExit = qClosed > 0 ? (wPriceSum / qClosed) : hitList[hitList.length - 1].price;
+        return { exitPrice: blendedExit, netPnl: net, status: Math.abs(net) < 0.02 ? 'BE' : (net > 0 ? 'WIN' : 'LOSS') };
+      };
+
+      const calcRPriceForStage = function (filledCount, rMult) {
+        const stg = getStage(filledCount);
+        if (!stg || !(stg.cumCoins > 0) || !(risk > 0)) return 0;
+        const targetNet = risk * rMult;
+        if (isLong) {
+          return (targetNet + stg.cumEntryFee + stg.cumCoins * stg.cumAvg) / (stg.cumCoins * Math.max(0.5, 1 - tpExitFeeRate));
+        }
+        return Math.max(stg.cumAvg * 0.05, (stg.cumCoins * stg.cumAvg - targetNet - stg.cumEntryFee) / (stg.cumCoins * (1 + tpExitFeeRate)));
+      };
+
+      return {
+        isSpot: isSpot,
+        isLong: isLong,
+        usesManualSl: usesManualSl,
+        lev: lev,
+        risk: risk,
+        sc: stages.length,
+        stages: stages,
+        tpMode: tpMode,
+        tpTargets: tpTargets,
+        tpExitFeeRate: tpExitFeeRate,
+        getStage: getStage,
+        calcNetPnlAtPrice: calcNetPnlAtPrice,
+        calcTpHitOutcome: calcTpHitOutcome,
+        calcRPriceForStage: calcRPriceForStage
       };
     }
 
@@ -34943,7 +35987,7 @@
           it.exchange,
           it.execIntLev + 'x',
           it.riskUsdtStr,
-          it.avgStr,
+          j.actualAvg || it.avgStr,
           it.liqStr,
           it.stepCount,
           j.status,
@@ -34995,14 +36039,22 @@
       const isFa = state.lang === 'fa';
       state.editingJournalId = itemId;
       const draft = getNormalizedJournal(activeItem);
+      const model = buildJournalTradeModel(activeItem);
 
-      const statusMeta = {
-        OPEN:     { cls: 'open',     lblFa: '⏳ باز / در انتظار', lblEn: '⏳ Open / Pending' },
-        WIN:      { cls: 'win',      lblFa: '✅ سود (Win)',       lblEn: '✅ Win' },
-        LOSS:     { cls: 'loss',     lblFa: '❌ ضرر (Loss)',      lblEn: '❌ Loss' },
-        BE:       { cls: 'be',       lblFa: '⚖️ سربه‌سر (BE)',     lblEn: '⚖️ Breakeven' },
-        CANCELED: { cls: 'canceled', lblFa: '🚫 لغو شده',         lblEn: '🚫 Canceled' }
-      };
+      let filledCnt = Math.max(1, Math.min(model.sc, parseInt(draft.filledSteps, 10) || model.sc));
+      let activePreset = draft.exitPreset || '';
+      if (!activePreset) {
+        if (draft.status === 'OPEN') activePreset = 'OPEN';
+        else if (draft.status === 'CANCELED') activePreset = 'CANCELED';
+        else if (draft.status === 'BE') activePreset = 'BE';
+        else if (draft.status === 'WIN' && model.tpTargets.length > 0 && (!draft.exitPrice || Math.abs(toNum(draft.exitPrice) - model.tpTargets[model.tpTargets.length - 1].price) <= Math.max(1e-7, model.tpTargets[0].price * 0.002))) activePreset = 'TP';
+        else if (draft.status === 'LOSS' && (!draft.exitPrice || Math.abs(toNum(draft.exitPrice) - model.getStage(filledCnt).stageStopPrice) <= Math.max(1e-7, model.getStage(filledCnt).stageStopPrice * 0.003))) activePreset = 'STOP';
+        else activePreset = 'CUSTOM';
+      }
+      let tpHitLevel = Math.max(1, Math.min(Math.max(1, model.tpTargets.length), parseInt(draft.tpHitLevel, 10) || Math.max(1, model.tpTargets.length)));
+      let manualOverrideOpen = false;
+      let notesDrawerOpen = Boolean(draft.emotion || draft.note);
+      let isManualPnlEdited = false;
 
       const emotionTags = [
         { id: 'PLAN',     fa: '🎯 پایبند به پلن',   en: '🎯 Followed Plan' },
@@ -35012,108 +36064,173 @@
         { id: 'SHIELD',   fa: '🛡️ لیکوئید ایمن',    en: '🛡️ Shield Hit' }
       ];
 
-      const stepChoices = [
-        { v: '1', lbl: isFa ? 'فقط پله ۱' : 'Step 1 Only' },
-        { v: '2', lbl: isFa ? 'پله ۱+۲' : 'Steps 1+2' },
-        { v: '3', lbl: isFa ? 'پله ۱+۲+۳ (همه)' : 'Steps 1+2+3 (All)' }
-      ];
+      const col = model.isSpot ? 'var(--cyan)' : (model.isLong ? 'var(--emerald-bright)' : 'var(--ruby-bright)');
+      const symPrefix = activeItem.pairSymbol ? (escapeHtml(activeItem.pairSymbol.replace(/USDT$/i, '/USDT')) + ' · ') : '';
+      const dirTxt = model.isSpot ? 'SPOT 1x' : ((model.isLong ? 'LONG' : 'SHORT') + ' ' + model.lev + 'x');
+      const stopWord = model.usesManualSl ? (isFa ? 'استاپ' : 'Stop-Loss') : (isFa ? 'لیکوئید' : 'Liq');
 
-      const pnlNum = (draft.pnlUsdt !== '' && draft.pnlUsdt !== '-') ? parseFloat(draft.pnlUsdt) : NaN;
-      const riskNum = toNum(activeItem.riskUsdtStr);
-      const rMult = (Number.isFinite(pnlNum) && riskNum > 0) ? (pnlNum / riskNum) : NaN;
-      const pnlBadgeCol = Number.isFinite(pnlNum) ? (pnlNum > 0 ? 'var(--emerald-bright)' : (pnlNum < 0 ? 'var(--ruby-bright)' : 'var(--cyan)')) : 'var(--text-muted)';
-      const col = (activeItem.tradeType === 'SPOT' || activeItem.marketType === 'SPOT') ? 'var(--cyan)' : (activeItem.tradeType === 'LONG' ? 'var(--emerald-bright)' : 'var(--ruby-bright)');
-      const symPrefix = activeItem.pairSymbol ? (escapeHtml(activeItem.pairSymbol) + ' · ') : '';
+      const stepPillsHtml = (model.sc > 1) ? model.stages.map(function (stg, i) {
+        const k = i + 1;
+        let lbl;
+        if (k === 1) lbl = isFa ? 'فقط پله ۱' : 'Step 1';
+        else if (k === 2 && model.sc === 3) lbl = isFa ? 'پله ۱ + ۲' : 'Steps 1+2';
+        else lbl = isFa ? ('هر ' + toFaDigits(model.sc) + ' پله') : ('All ' + model.sc + ' Steps');
+        return '<button type="button" class="jm-step-btn" data-jmstep="' + k + '">' +
+          '<span>' + lbl + '</span>' +
+          '<span class="jm-step-sub">' + formatDisplayNum(stg.cumAvg) + '$</span>' +
+        '</button>';
+      }).join('') : '';
 
       overlay.innerHTML = `
-        <div class="journal-modal-card" id="journal-modal-card">
-          <div class="journal-modal-head">
+        <div class="journal-modal-card jm-smart-card" id="journal-modal-card">
+          <div class="journal-modal-head" style="margin-bottom:11px;padding-bottom:9px;">
             <div style="min-width:0;">
-              <div id="journal-modal-title" style="font-size:13.5px;font-weight:900;color:var(--cyan);">
-                📝 ${isFa ? 'ثبت نتیجه در ژورنال معاملات' : 'Log Trade Outcome'}
+              <div id="journal-modal-title" style="font-size:13.8px;font-weight:900;color:#FFFFFF;">
+                ${isFa ? 'ثبت سریع اتفاق معامله' : 'Quick Trade Outcome'}
               </div>
-              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px;">
-                <span class="mono" style="font-size:11.5px;font-weight:800;color:${col};">${symPrefix}${escapeHtml(activeItem.tradeType)} · ${Number(activeItem.execIntLev) || 1}x</span>
-                <span id="j-live-r-badge" class="card-badge mono" style="color:${pnlBadgeCol};">
-                  ${Number.isFinite(rMult) ? ('R: ' + (rMult >= 0 ? '+' : '') + rMult.toFixed(2) + 'R') : 'R: —'}
-                </span>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:3px;">
+                <span class="mono" style="font-size:11.2px;font-weight:800;color:${col};">${symPrefix}${dirTxt}</span>
+                <span style="font-size:10.5px;color:var(--text-muted);" class="mono">${isFa ? 'ریسک' : 'Risk'} ${escapeHtml(activeItem.riskUsdtStr)}$</span>
               </div>
             </div>
             <button type="button" id="btn-j-modal-x" class="journal-modal-close" aria-label="Close">✕</button>
           </div>
 
-          <!-- Outcome Selector -->
-          <div class="field-label" style="font-size:11px;margin-bottom:5px;">${isFa ? 'وضعیت نهایی معامله' : 'Trade Outcome'}</div>
-          <div class="journal-outcome-row" id="j-outcome-group">
-            ${['WIN', 'LOSS', 'BE', 'OPEN', 'CANCELED'].map(function (stKey) {
-              const m = statusMeta[stKey];
-              const isAct = draft.status === stKey ? ('active-' + m.cls) : '';
-              return `<button type="button" class="j-out-btn ${isAct}" data-jstatus="${stKey}">${isFa ? m.lblFa : m.lblEn}</button>`;
-            }).join('')}
-          </div>
+          ${model.sc > 1 ? `
+            <div class="jm-section">
+              <div class="jm-sec-label">
+                <span>${isFa ? '۱. کدام پله‌ها فعال شد؟' : '1. Which entry steps filled?'}</span>
+                <span style="font-size:10px;color:var(--cyan);font-weight:700;">${isFa ? 'میانگین خودکار حساب می‌شود' : 'Auto-calculates avg entry'}</span>
+              </div>
+              <div class="jm-step-seg" id="jm-step-seg">${stepPillsHtml}</div>
+              <div class="jm-calc-strip" id="jm-calc-strip">
+                <div class="jm-cs-item">
+                  <span class="jm-cs-k">${isFa ? 'میانگین ورود واقعی' : 'Actual Avg Entry'}</span>
+                  <span id="jm-val-avg" class="jm-cs-v mono" style="color:var(--cyan);">—</span>
+                </div>
+                <div class="jm-cs-item">
+                  <span class="jm-cs-k">${isFa ? 'حجم فعال' : 'Active Size'}</span>
+                  <span id="jm-val-size" class="jm-cs-v mono">—</span>
+                </div>
+                <div class="jm-cs-item">
+                  <span class="jm-cs-k">${stopWord}</span>
+                  <span id="jm-val-stop" class="jm-cs-v mono" style="color:var(--ruby-bright);">—</span>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="jm-calc-strip" style="margin-top:0;margin-bottom:11px;">
+              <div class="jm-cs-item">
+                <span class="jm-cs-k">${isFa ? 'قیمت ورود' : 'Entry Price'}</span>
+                <span id="jm-val-avg" class="jm-cs-v mono" style="color:var(--cyan);">—</span>
+              </div>
+              <div class="jm-cs-item">
+                <span class="jm-cs-k">${isFa ? 'حجم معامله' : 'Position Size'}</span>
+                <span id="jm-val-size" class="jm-cs-v mono">—</span>
+              </div>
+              <div class="jm-cs-item">
+                <span class="jm-cs-k">${stopWord}</span>
+                <span id="jm-val-stop" class="jm-cs-v mono" style="color:var(--ruby-bright);">—</span>
+              </div>
+            </div>
+          `}
 
-          <!-- Actual Exit Price + Realized PnL -->
-          <div class="grid-2" style="margin-bottom:10px;">
-            <div>
-              <div class="field-label-row" style="margin-bottom:4px;">
-                <label for="inp-j-exit" class="field-label" style="font-size:11px;">${isFa ? 'قیمت خروج واقعی (اختیاری)' : 'Actual Exit Price (Optional)'}</label>
-                <button type="button" id="btn-j-calc-pnl" class="btn-icon" style="min-height:22px;padding:2px 7px;font-size:10px;color:var(--emerald-bright);border-color:var(--emerald-border);">
-                  ⚡ ${isFa ? 'محاسبه PnL' : 'Calc PnL'}
-                </button>
+          <div class="jm-section">
+            <div class="jm-sec-label">
+              <span>${model.sc > 1 ? (isFa ? '۲. چه اتفاقی برای معامله افتاد؟' : '2. What happened to the trade?') : (isFa ? 'چه اتفاقی برای معامله افتاد؟' : 'What happened to the trade?')}</span>
+            </div>
+            <div class="jm-scen-grid" id="jm-scen-grid">
+              <button type="button" class="jm-scen-btn" data-jmscen="TP">
+                <span class="jm-scen-title">🎯 ${isFa ? 'خورد به حد سود' : 'Hit Take-Profit'}</span>
+                <span id="jm-sub-tp" class="jm-scen-sub">—</span>
+              </button>
+              <button type="button" class="jm-scen-btn" data-jmscen="STOP">
+                <span class="jm-scen-title">🛡️ ${isFa ? ('خورد به ' + stopWord) : ('Hit ' + stopWord)}</span>
+                <span id="jm-sub-stop" class="jm-scen-sub">—</span>
+              </button>
+              <button type="button" class="jm-scen-btn" data-jmscen="BE">
+                <span class="jm-scen-title">⚖️ ${isFa ? 'خروج سر به سر' : 'Breakeven Exit'}</span>
+                <span id="jm-sub-be" class="jm-scen-sub">—</span>
+              </button>
+              <button type="button" class="jm-scen-btn" data-jmscen="CUSTOM">
+                <span class="jm-scen-title">✏️ ${isFa ? 'خروج در قیمت دیگر' : 'Custom Exit Price'}</span>
+                <span class="jm-scen-sub" style="font-family:var(--font-ui);">${isFa ? 'محاسبه آنی سود/زیان' : 'Instant PnL calc'}</span>
+              </button>
+            </div>
+
+            <!-- Multi-TP Target Level Selector (only when Multi-TP was set in calculator & TP selected) -->
+            <div id="jm-multitp-bar" class="jm-multitp-bar" style="display:none;">
+              <div style="font-size:10.5px;font-weight:800;color:var(--emerald-bright);">
+                ${isFa ? 'تا کدام تارگت حد سود فعال شد؟' : 'Which TP targets were hit?'}
+              </div>
+              <div id="jm-multitp-chips" class="jm-multitp-chips"></div>
+            </div>
+
+            <!-- Inline Custom Exit Price Input (auto-shows on Custom or TP with no preset TP) -->
+            <div id="jm-custom-exit-box" class="jm-custom-exit-box" style="display:none;">
+              <div class="field-label-row" style="margin-bottom:5px;">
+                <label for="inp-j-exit" class="field-label" style="font-size:11px;color:#E0E7FF;">${isFa ? 'قیمت خروج واقعی' : 'Actual Exit Price'}</label>
+                <div id="jm-quick-r-chips" style="display:inline-flex;gap:4px;"></div>
               </div>
               <div class="input-shell compact">
-                <input id="inp-j-exit" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.exitPrice)}" placeholder="${escapeHtml(activeItem.snapshot && activeItem.snapshot.tpPriceStr ? activeItem.snapshot.tpPriceStr : activeItem.avgStr)}" />
+                <input id="inp-j-exit" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.exitPrice)}" placeholder="${escapeHtml(activeItem.avgStr)}" />
                 <span class="unit-tag">USDT</span>
               </div>
             </div>
 
-            <div>
-              <div class="field-label-row" style="margin-bottom:4px;">
-                <label for="inp-j-pnl" class="field-label" style="font-size:11px;">${isFa ? 'سود / ضرر واقعی خالص (USDT)' : 'Realized Net PnL (USDT)'}</label>
-                <span style="font-size:10px;color:var(--text-dim);">${isFa ? 'برای ضرر منفی بزنید' : 'Use - for loss'}</span>
-              </div>
-              <div class="input-shell compact">
-                <input id="inp-j-pnl" class="num-input" type="text" inputmode="text" value="${escapeHtml(draft.pnlUsdt)}" placeholder="+180 / -100" />
-                <span class="unit-tag">USDT</span>
-              </div>
+            <div class="jm-sub-status-row">
+              <button type="button" class="jm-sub-pill" data-jmscen="OPEN">⏳ ${isFa ? 'هنوز باز است' : 'Still Open'}</button>
+              <button type="button" class="jm-sub-pill" data-jmscen="CANCELED">🚫 ${isFa ? 'لغو شد / پر نشد' : 'Canceled / Unfilled'}</button>
             </div>
           </div>
 
-          <!-- Filled Steps + Execution / Psychology Tag -->
-          <div class="grid-2" style="margin-bottom:10px;">
-            <div>
-              <div class="field-label" style="font-size:11px;margin-bottom:5px;">${isFa ? 'تعداد پله‌های پرشده' : 'Filled Entry Steps'}</div>
-              <div class="quick-chips" style="margin-top:0;" id="j-filled-group">
-                ${stepChoices.map(function (sc) {
-                  const act = draft.filledSteps === sc.v ? 'active-cyan' : '';
-                  return `<button type="button" class="q-chip ui-font ${act}" data-jfilled="${sc.v}">${sc.lbl}</button>`;
-                }).join('')}
+          <!-- Auto-Calculated Live Result Preview -->
+          <div id="jm-result-card" class="jm-result-card">
+            <div class="jm-res-top">
+              <div>
+                <div style="font-size:10.2px;font-weight:700;color:var(--text-muted);">${isFa ? 'نتیجه محاسبه‌شده (خالص با کارمزد)' : 'Auto-Calculated Net Result'}</div>
+                <div id="jm-res-pnl" class="jm-res-pnl mono">—</div>
               </div>
+              <span id="j-live-r-badge" class="card-badge mono" style="font-size:12px;padding:4px 10px;">R: —</span>
             </div>
+            <div id="jm-res-meta" class="jm-res-meta"></div>
+          </div>
 
-            <div>
-              <div class="field-label" style="font-size:11px;margin-bottom:5px;">${isFa ? 'کیفیت اجرا / روان‌شناسی (اختیاری)' : 'Execution / Mindset Tag'}</div>
-              <div class="quick-chips" style="margin-top:0;" id="j-emotion-group">
-                ${emotionTags.map(function (em) {
-                  const act = draft.emotion === em.id ? 'active' : '';
-                  return `<button type="button" class="q-chip ui-font ${act}" data-jemo="${em.id}">${isFa ? em.fa : em.en}</button>`;
-                }).join('')}
-              </div>
+          <!-- Subtle Optional Manual Override (Collapsed by default for clean UI) -->
+          <button type="button" id="btn-jm-toggle-override" class="jm-drawer-toggle">
+            <span>⚙️ ${isFa ? 'تنظیم دستی عدد سود/زیان (اختیاری)' : 'Manual PnL / Exit Fine-Tune (Optional)'}</span>
+            <span id="jm-ovr-chev">▾</span>
+          </button>
+          <div id="jm-override-drawer" class="jm-drawer-body" style="display:none;">
+            <div class="field-label-row" style="margin-bottom:4px;">
+              <label for="inp-j-pnl" class="field-label" style="font-size:11px;">${isFa ? 'سود / ضرر خالص دستی (USDT)' : 'Manual Net PnL (USDT)'}</label>
+              <span style="font-size:10px;color:var(--text-dim);">${isFa ? 'برای ضرر منفی بزنید' : 'Negative for loss'}</span>
+            </div>
+            <div class="input-shell compact">
+              <input id="inp-j-pnl" class="num-input" type="text" inputmode="text" value="${escapeHtml(draft.pnlUsdt)}" placeholder="+2.62 / -1.59" />
+              <span class="unit-tag">USDT</span>
             </div>
           </div>
 
-          <!-- Trade Notes & Lessons Learned -->
-          <div style="margin-bottom:12px;">
-            <label for="inp-j-note" class="field-label" style="font-size:11px;margin-bottom:5px;">
-              ${isFa ? 'یادداشت، دلیل خروج و درس معامله (ژورنال)' : 'Trade Notes, Exit Reason & Lesson Learned'}
-            </label>
-            <textarea id="inp-j-note" class="journal-textarea" maxlength="600" placeholder="${isFa ? 'مثلاً: پله ۱ و ۲ پر شد، در مقاومت اول خارج شدم و به پلن پایبند بودم...' : 'e.g. Steps 1 & 2 filled, took profit at resistance, followed plan cleanly...'}">${escapeHtml(draft.note)}</textarea>
+          <!-- Optional Collapsible Notes & Mindset Tag -->
+          <button type="button" id="btn-jm-toggle-notes" class="jm-drawer-toggle">
+            <span>📝 ${isFa ? 'یادداشت و تگ روان‌شناسی (اختیاری)' : 'Notes & Mindset Tag (Optional)'}</span>
+            <span id="jm-notes-chev">${notesDrawerOpen ? '▴' : '▾'}</span>
+          </button>
+          <div id="jm-notes-drawer" class="jm-drawer-body" style="display:${notesDrawerOpen ? 'block' : 'none'};">
+            <div class="quick-chips" style="margin-top:0;margin-bottom:9px;" id="j-emotion-group">
+              ${emotionTags.map(function (em) {
+                const act = draft.emotion === em.id ? 'active' : '';
+                return `<button type="button" class="q-chip ui-font ${act}" data-jemo="${em.id}">${isFa ? em.fa : em.en}</button>`;
+              }).join('')}
+            </div>
+            <textarea id="inp-j-note" class="journal-textarea" style="min-height:62px;" maxlength="600" placeholder="${isFa ? 'یادداشت کوتاه یا درس این معامله...' : 'Short note or lesson learned...'}">${escapeHtml(draft.note)}</textarea>
           </div>
 
-          <div class="ex-edit-btns-row">
+          <div class="ex-edit-btns-row" style="margin-top:4px;">
             <button type="button" id="btn-j-cancel" class="btn-icon">${isFa ? 'انصراف' : 'Cancel'}</button>
-            <button type="button" id="btn-j-save" class="btn-fix" style="flex:0 1 auto;min-width:160px;">
-              ✓ ${isFa ? 'ذخیره نتیجه در ژورنال معاملات' : 'Save Journal Entry'}
+            <button type="button" id="btn-j-save" class="btn-fix" style="flex:1 1 auto;min-height:40px;">
+              ✓ ${isFa ? 'ثبت در ژورنال' : 'Save to Journal'}
             </button>
           </div>
         </div>
@@ -35130,21 +36247,203 @@
       const pnlInp = document.getElementById('inp-j-pnl');
       const noteInp = document.getElementById('inp-j-note');
       const rBadge = document.getElementById('j-live-r-badge');
+      const resCard = document.getElementById('jm-result-card');
+      const resPnlEl = document.getElementById('jm-res-pnl');
+      const resMetaEl = document.getElementById('jm-res-meta');
+      const customBox = document.getElementById('jm-custom-exit-box');
+      const multiTpBar = document.getElementById('jm-multitp-bar');
+      const multiTpChips = document.getElementById('jm-multitp-chips');
+      const quickRChips = document.getElementById('jm-quick-r-chips');
 
-      const refreshLiveR = function () {
-        const p = parseFloat(pnlInp.value);
-        const rk = toNum(activeItem.riskUsdtStr);
-        if (Number.isFinite(p) && rk > 0) {
-          const r = p / rk;
-          rBadge.textContent = 'R: ' + (r >= 0 ? '+' : '') + r.toFixed(2) + 'R';
-          rBadge.style.color = r > 0 ? 'var(--emerald-bright)' : (r < 0 ? 'var(--ruby-bright)' : 'var(--cyan)');
-        } else {
+      const syncSmartUI = function (recomputeValues) {
+        const stg = model.getStage(filledCnt);
+        const avgEl = document.getElementById('jm-val-avg');
+        const sizeEl = document.getElementById('jm-val-size');
+        const stopEl = document.getElementById('jm-val-stop');
+        if (avgEl) avgEl.textContent = formatDisplayNum(stg.cumAvg) + ' $';
+        if (sizeEl) sizeEl.textContent = formatDisplayNum(stg.cumUsdt, 2) + ' $';
+        if (stopEl) stopEl.textContent = formatDisplayNum(stg.stageStopPrice) + ' $';
+
+        // Highlight active filled step pill
+        Array.from(overlay.querySelectorAll('[data-jmstep]')).forEach(function (b) {
+          b.classList.toggle('active', parseInt(b.getAttribute('data-jmstep'), 10) === filledCnt);
+        });
+
+        // Update live subtitles inside scenario buttons
+        const subTpEl = document.getElementById('jm-sub-tp');
+        const subStopEl = document.getElementById('jm-sub-stop');
+        const subBeEl = document.getElementById('jm-sub-be');
+        const tpPreview = model.calcTpHitOutcome(filledCnt, tpHitLevel);
+        if (subTpEl) {
+          if (tpPreview) {
+            subTpEl.textContent = formatDisplayNum(tpPreview.exitPrice) + '$ (' + (tpPreview.netPnl >= 0 ? '+' : '') + formatDisplayNum(tpPreview.netPnl, 2) + '$)';
+          } else {
+            subTpEl.textContent = isFa ? 'قیمت خروج را وارد کنید' : 'Enter TP price';
+          }
+        }
+        if (subStopEl) {
+          subStopEl.textContent = formatDisplayNum(stg.stageStopPrice) + '$ (' + formatDisplayNum(stg.stageStopLoss, 2) + '$)';
+        }
+        if (subBeEl) {
+          subBeEl.textContent = formatDisplayNum(stg.cumAvg) + '$ (0.00$)';
+        }
+
+        // Compute values from selected scenario unless user manually edited PnL
+        if (recomputeValues) {
+          isManualPnlEdited = false;
+          if (activePreset === 'TP') {
+            if (tpPreview) {
+              draft.exitPrice = formatRawPrice(tpPreview.exitPrice);
+              draft.pnlUsdt = String(Number(tpPreview.netPnl.toFixed(2)));
+              draft.status = tpPreview.status;
+            } else {
+              const exVal = toNum(exitInp.value);
+              if (exVal > 0) {
+                const netC = model.calcNetPnlAtPrice(filledCnt, exVal, model.tpExitFeeRate);
+                draft.exitPrice = formatRawPrice(exVal);
+                draft.pnlUsdt = String(Number(netC.toFixed(2)));
+                draft.status = Math.abs(netC) < 0.02 ? 'BE' : (netC > 0 ? 'WIN' : 'LOSS');
+              } else {
+                draft.exitPrice = '';
+                draft.pnlUsdt = '';
+                draft.status = 'WIN';
+              }
+            }
+          } else if (activePreset === 'STOP') {
+            draft.exitPrice = formatRawPrice(stg.stageStopPrice);
+            draft.pnlUsdt = String(Number(stg.stageStopLoss.toFixed(2)));
+            draft.status = 'LOSS';
+          } else if (activePreset === 'BE') {
+            draft.exitPrice = formatRawPrice(stg.cumAvg);
+            draft.pnlUsdt = '0';
+            draft.status = 'BE';
+          } else if (activePreset === 'CUSTOM') {
+            const exVal = toNum(exitInp.value);
+            if (exVal > 0) {
+              const netC = model.calcNetPnlAtPrice(filledCnt, exVal);
+              draft.exitPrice = formatRawPrice(exVal);
+              draft.pnlUsdt = String(Number(netC.toFixed(2)));
+              draft.status = Math.abs(netC) < 0.02 ? 'BE' : (netC > 0 ? 'WIN' : 'LOSS');
+            } else {
+              draft.pnlUsdt = '';
+              draft.status = 'OPEN';
+            }
+          } else if (activePreset === 'OPEN') {
+            draft.exitPrice = '';
+            draft.pnlUsdt = '';
+            draft.status = 'OPEN';
+          } else if (activePreset === 'CANCELED') {
+            draft.exitPrice = '';
+            draft.pnlUsdt = '';
+            draft.status = 'CANCELED';
+          }
+          if (exitInp && document.activeElement !== exitInp) exitInp.value = draft.exitPrice;
+          if (pnlInp && document.activeElement !== pnlInp) pnlInp.value = draft.pnlUsdt;
+        }
+
+        // Highlight active scenario buttons
+        Array.from(overlay.querySelectorAll('[data-jmscen]')).forEach(function (b) {
+          const scKey = b.getAttribute('data-jmscen');
+          if (b.classList.contains('jm-scen-btn')) {
+            b.className = 'jm-scen-btn';
+            if (scKey === activePreset) {
+              if (scKey === 'TP') b.classList.add('active-win');
+              else if (scKey === 'STOP') b.classList.add('active-loss');
+              else if (scKey === 'BE') b.classList.add('active-be');
+              else if (scKey === 'CUSTOM') b.classList.add('active-custom');
+            }
+          } else {
+            b.className = 'jm-sub-pill';
+            if (scKey === activePreset) {
+              b.classList.add(scKey === 'OPEN' ? 'active-open' : 'active-canceled');
+            }
+          }
+        });
+
+        // Show Multi-TP sub-chips when Multi-TP has >1 targets & TP preset is selected
+        if (multiTpBar && multiTpChips) {
+          const showMulti = (activePreset === 'TP' && model.tpMode === 'MULTI' && model.tpTargets.length > 1);
+          multiTpBar.style.display = showMulti ? 'flex' : 'none';
+          if (showMulti) {
+            multiTpChips.innerHTML = model.tpTargets.map(function (tg, idx) {
+              const lv = idx + 1;
+              const isAll = (lv === model.tpTargets.length);
+              const lbl = isAll
+                ? (isFa ? ('همه تارگت‌ها (تا TP' + lv + ')') : ('All (TP1–' + lv + ')'))
+                : (lv === 1 ? ('TP1 (' + formatDisplayNum(tg.price) + '$)') : ((isFa ? 'تا ' : 'Up to ') + 'TP' + lv + ' (' + formatDisplayNum(tg.price) + '$)'));
+              return '<button type="button" class="q-chip ui-font ' + (tpHitLevel === lv ? 'active' : '') + '" data-jmtplv="' + lv + '">' + lbl + '</button>';
+            }).join('');
+            Array.from(multiTpChips.querySelectorAll('[data-jmtplv]')).forEach(function (tb) {
+              tb.addEventListener('click', function () {
+                tpHitLevel = parseInt(tb.getAttribute('data-jmtplv'), 10) || 1;
+                syncSmartUI(true);
+              });
+            });
+          }
+        }
+
+        // Show Custom Exit Box when CUSTOM is selected OR TP is selected without pre-configured TP
+        const needExitInput = (activePreset === 'CUSTOM') || (activePreset === 'TP' && !tpPreview);
+        if (customBox) {
+          customBox.style.display = needExitInput ? 'block' : 'none';
+          if (needExitInput && quickRChips) {
+            const r1 = model.calcRPriceForStage(filledCnt, 1);
+            const r2 = model.calcRPriceForStage(filledCnt, 2);
+            const r3 = model.calcRPriceForStage(filledCnt, 3);
+            const rBtns = [{ l: '1R', p: r1 }, { l: '2R', p: r2 }, { l: '3R', p: r3 }].filter(function (x) { return x.p > 0; });
+            quickRChips.innerHTML = rBtns.map(function (x) {
+              return '<button type="button" class="btn-mini-ghost mono" style="min-height:22px;padding:1px 6px;font-size:10px;" data-jmrpx="' + formatRawPrice(x.p) + '">' + x.l + '</button>';
+            }).join('');
+            Array.from(quickRChips.querySelectorAll('[data-jmrpx]')).forEach(function (rb) {
+              rb.addEventListener('click', function () {
+                exitInp.value = rb.getAttribute('data-jmrpx');
+                syncSmartUI(true);
+              });
+            });
+          }
+        }
+
+        // Update Live Result Preview Card
+        const pnlNum = (draft.pnlUsdt !== '' && draft.pnlUsdt !== '-') ? parseFloat(draft.pnlUsdt) : NaN;
+        const rVal = (Number.isFinite(pnlNum) && model.risk > 0) ? (pnlNum / model.risk) : NaN;
+        resCard.className = 'jm-result-card';
+        if (draft.status === 'OPEN' || activePreset === 'OPEN') {
+          resPnlEl.textContent = isFa ? '⏳ در انتظار نتیجه' : '⏳ Pending / Open';
+          resPnlEl.style.color = '#FCD34D';
           rBadge.textContent = 'R: —';
           rBadge.style.color = 'var(--text-muted)';
+          resMetaEl.innerHTML = '<span>' + (isFa ? 'میانگین ورود:' : 'Avg:') + ' <strong class="mono" style="color:#fff;">' + formatDisplayNum(stg.cumAvg) + '$</strong></span>' +
+            (tpPreview ? (' · <span>' + (isFa ? 'حد سود تنظیم‌شده:' : 'Planned TP:') + ' <strong class="mono" style="color:var(--emerald-bright);">' + formatDisplayNum(tpPreview.exitPrice) + '$</strong></span>') : '');
+        } else if (draft.status === 'CANCELED' || activePreset === 'CANCELED') {
+          resPnlEl.textContent = isFa ? '🚫 لغو شده (0$)' : '🚫 Canceled (0$)';
+          resPnlEl.style.color = 'var(--text-muted)';
+          rBadge.textContent = '0.00R';
+          rBadge.style.color = 'var(--text-muted)';
+          resMetaEl.innerHTML = '<span>' + (isFa ? 'تأثیری در آمار برد/باخت و سود خالص ندارد.' : 'Excluded from Win Rate & Net PnL.') + '</span>';
+        } else if (Number.isFinite(pnlNum)) {
+          const isW = pnlNum > 0.01;
+          const isL = pnlNum < -0.01;
+          resCard.classList.add(isW ? 'is-win' : (isL ? 'is-loss' : 'is-be'));
+          const colP = isW ? 'var(--emerald-bright)' : (isL ? 'var(--ruby-bright)' : 'var(--cyan)');
+          resPnlEl.textContent = (pnlNum >= 0 ? '+' : '') + formatDisplayNum(pnlNum, 2) + ' USDT';
+          resPnlEl.style.color = colP;
+          rBadge.textContent = Number.isFinite(rVal) ? ((rVal >= 0 ? '+' : '') + rVal.toFixed(2) + 'R') : 'R: —';
+          rBadge.style.color = colP;
+          resMetaEl.innerHTML =
+            '<span>' + (isFa ? 'میانگین:' : 'Avg:') + ' <strong class="mono" style="color:#fff;">' + formatDisplayNum(stg.cumAvg) + '$</strong></span>' +
+            (draft.exitPrice ? (' · <span>' + (isFa ? 'خروج:' : 'Exit:') + ' <strong class="mono" style="color:#fff;">' + formatDisplayNum(toNum(draft.exitPrice)) + '$</strong></span>') : '') +
+            (model.sc > 1 ? (' · <span>' + (isFa ? 'پله:' : 'Steps:') + ' <strong class="mono" style="color:var(--cyan);">' + filledCnt + '/' + model.sc + '</strong></span>') : '') +
+            (isManualPnlEdited ? (' · <span style="color:var(--amber);">' + (isFa ? 'دستی' : 'Manual') + '</span>') : '');
+        } else {
+          resPnlEl.textContent = isFa ? 'قیمت خروج را وارد کنید' : 'Enter exit price';
+          resPnlEl.style.color = 'var(--text-muted)';
+          rBadge.textContent = 'R: —';
+          rBadge.style.color = 'var(--text-muted)';
+          resMetaEl.innerHTML = '';
         }
       };
 
-      // Backdrop click closes modal
+      // Event Bindings
       overlay.onclick = function (ev) {
         if (ev.target === overlay) closeJournalModal(false);
       };
@@ -35152,48 +36451,64 @@
         closeJournalModal(false);
       });
 
-      // Outcome Status Buttons
-      Array.from(overlay.querySelectorAll('[data-jstatus]')).forEach(function (btn) {
+      Array.from(overlay.querySelectorAll('[data-jmstep]')).forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const stKey = btn.getAttribute('data-jstatus');
-          draft.status = stKey;
-          Array.from(overlay.querySelectorAll('[data-jstatus]')).forEach(function (b2) {
-            const k2 = b2.getAttribute('data-jstatus');
-            b2.className = 'j-out-btn' + (k2 === stKey ? (' active-' + statusMeta[k2].cls) : '');
-          });
-          const curVal = parseFloat(pnlInp.value);
-          if (stKey === 'BE') {
-            pnlInp.value = '0';
-            draft.pnlUsdt = '0';
-          } else if (stKey === 'LOSS') {
-            if (Number.isFinite(curVal) && curVal > 0) {
-              pnlInp.value = String(-Math.abs(curVal));
-            } else if (!pnlInp.value && toNum(activeItem.riskUsdtStr) > 0) {
-              pnlInp.value = '-' + formatRawPrice(toNum(activeItem.riskUsdtStr));
-            }
-            draft.pnlUsdt = pnlInp.value;
-          } else if (stKey === 'WIN' && Number.isFinite(curVal) && curVal < 0) {
-            pnlInp.value = String(Math.abs(curVal));
-            draft.pnlUsdt = pnlInp.value;
-          } else if (stKey === 'CANCELED') {
-            pnlInp.value = '';
-            draft.pnlUsdt = '';
+          filledCnt = parseInt(btn.getAttribute('data-jmstep'), 10) || 1;
+          draft.filledSteps = String(filledCnt);
+          syncSmartUI(true);
+        });
+      });
+
+      Array.from(overlay.querySelectorAll('[data-jmscen]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activePreset = btn.getAttribute('data-jmscen');
+          if (activePreset === 'CUSTOM' && !exitInp.value) {
+            const tpPref = model.calcTpHitOutcome(filledCnt, tpHitLevel);
+            if (tpPref) exitInp.value = formatRawPrice(tpPref.exitPrice);
           }
-          refreshLiveR();
+          syncSmartUI(true);
+          if ((activePreset === 'CUSTOM' || (activePreset === 'TP' && !model.tpTargets.length)) && exitInp) {
+            setTimeout(function () { exitInp.focus(); }, 20);
+          }
         });
       });
 
-      // Filled Steps Buttons
-      Array.from(overlay.querySelectorAll('[data-jfilled]')).forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          draft.filledSteps = btn.getAttribute('data-jfilled');
-          Array.from(overlay.querySelectorAll('[data-jfilled]')).forEach(function (b2) {
-            b2.classList.toggle('active-cyan', b2.getAttribute('data-jfilled') === draft.filledSteps);
-          });
-        });
+      exitInp.addEventListener('input', function () {
+        const clean = sanitizeDecimal(exitInp.value);
+        if (exitInp.value !== clean) exitInp.value = clean;
+        draft.exitPrice = clean;
+        if (activePreset !== 'CUSTOM' && !(activePreset === 'TP' && !model.tpTargets.length)) {
+          activePreset = 'CUSTOM';
+        }
+        syncSmartUI(true);
       });
 
-      // Emotion / Execution Tag Buttons
+      pnlInp.addEventListener('input', function () {
+        const clean = sanitizeSignedDecimal(pnlInp.value, 12);
+        if (pnlInp.value !== clean) pnlInp.value = clean;
+        draft.pnlUsdt = clean;
+        isManualPnlEdited = true;
+        const pVal = parseFloat(clean);
+        if (Number.isFinite(pVal)) {
+          draft.status = Math.abs(pVal) < 0.02 ? 'BE' : (pVal > 0 ? 'WIN' : 'LOSS');
+          if (activePreset === 'OPEN' || activePreset === 'CANCELED') activePreset = 'CUSTOM';
+        }
+        syncSmartUI(false);
+      });
+
+      document.getElementById('btn-jm-toggle-override').addEventListener('click', function () {
+        manualOverrideOpen = !manualOverrideOpen;
+        document.getElementById('jm-override-drawer').style.display = manualOverrideOpen ? 'block' : 'none';
+        document.getElementById('jm-ovr-chev').textContent = manualOverrideOpen ? '▴' : '▾';
+        if (manualOverrideOpen) setTimeout(function () { pnlInp.focus(); }, 20);
+      });
+
+      document.getElementById('btn-jm-toggle-notes').addEventListener('click', function () {
+        notesDrawerOpen = !notesDrawerOpen;
+        document.getElementById('jm-notes-drawer').style.display = notesDrawerOpen ? 'block' : 'none';
+        document.getElementById('jm-notes-chev').textContent = notesDrawerOpen ? '▴' : '▾';
+      });
+
       Array.from(overlay.querySelectorAll('[data-jemo]')).forEach(function (btn) {
         btn.addEventListener('click', function () {
           const em = btn.getAttribute('data-jemo');
@@ -35204,68 +36519,19 @@
         });
       });
 
-      exitInp.addEventListener('input', function () {
-        const clean = sanitizeDecimal(exitInp.value);
-        if (exitInp.value !== clean) exitInp.value = clean;
-        draft.exitPrice = clean;
-      });
-
-      pnlInp.addEventListener('input', function () {
-        const clean = sanitizeSignedDecimal(pnlInp.value, 12);
-        if (pnlInp.value !== clean) pnlInp.value = clean;
-        draft.pnlUsdt = clean;
-        refreshLiveR();
-      });
-
-      // Auto-calculate Estimated Realized PnL from Actual Exit Price
-      const calcBtn = document.getElementById('btn-j-calc-pnl');
-      if (calcBtn) {
-        calcBtn.addEventListener('click', function () {
-          const exP = toNum(exitInp.value);
-          const avgP = toNum(activeItem.avgStr);
-          if (exP <= 0 || avgP <= 0) {
-            showToast(isFa ? 'ابتدا قیمت خروج واقعی را وارد کنید.' : 'Enter your actual exit price first.');
-            exitInp.focus();
-            return;
-          }
-          const estNotional = activeItem.notionalNum > 0
-            ? activeItem.notionalNum
-            : (toNum(activeItem.riskUsdtStr) * Math.max(1, Number(activeItem.execIntLev || 1)));
-          const estQty = activeItem.qtyNum > 0 ? activeItem.qtyNum : (estNotional / avgP);
-          const snap = (activeItem.snapshot && typeof activeItem.snapshot === 'object') ? activeItem.snapshot : null;
-          const makerRate = Math.max(0, toNum((snap && snap.makerFeeStr) || state.makerFeeStr)) / 100.0;
-          const takerRate = Math.max(0, toNum((snap && snap.takerFeeStr) || state.takerFeeStr)) / 100.0;
-          const isLongTrade = (activeItem.tradeType === 'LONG' || activeItem.tradeType === 'SPOT' || activeItem.marketType === 'SPOT');
-          const gross = isLongTrade ? estQty * (exP - avgP) : estQty * (avgP - exP);
-          const entryFeeEst = (typeof activeItem.entryFeeNum === 'number' && activeItem.entryFeeNum > 0)
-            ? activeItem.entryFeeNum
-            : (estQty * avgP * ((snap && snap.step1OrderType === 'MARKET' && Number(activeItem.stepCount) === 1) ? takerRate : makerRate));
-          const isStopSideExit = isLongTrade ? (exP < avgP) : (exP > avgP);
-          const exitFeeRateEst = (isStopSideExit || (snap && snap.tpExitFeeType === 'TAKER')) ? takerRate : makerRate;
-          const exitFeeEst = estQty * exP * exitFeeRateEst;
-          const netEst = gross - entryFeeEst - exitFeeEst;
-          const rounded = Number(netEst.toFixed(2));
-          pnlInp.value = String(rounded);
-          draft.pnlUsdt = String(rounded);
-
-          const autoSt = Math.abs(rounded) < 0.05 ? 'BE' : (rounded > 0 ? 'WIN' : 'LOSS');
-          draft.status = autoSt;
-          Array.from(overlay.querySelectorAll('[data-jstatus]')).forEach(function (b2) {
-            const k2 = b2.getAttribute('data-jstatus');
-            b2.className = 'j-out-btn' + (k2 === autoSt ? (' active-' + statusMeta[k2].cls) : '');
-          });
-          refreshLiveR();
-          showToast(isFa ? 'سود/ضرر بر اساس قیمت خروج محاسبه شد!' : 'Estimated net PnL calculated from exit price!');
-        });
-      }
-
       document.getElementById('btn-j-cancel').addEventListener('click', function () {
         closeJournalModal(false);
       });
 
       document.getElementById('btn-j-save').addEventListener('click', function () {
-        draft.exitPrice = sanitizeDecimal(exitInp.value);
-        draft.pnlUsdt = sanitizeSignedDecimal(pnlInp.value, 12);
+        const stg = model.getStage(filledCnt);
+        draft.filledSteps = String(filledCnt);
+        draft.actualAvg = formatRawPrice(stg.cumAvg);
+        draft.actualNotional = String(Number(stg.cumUsdt.toFixed(2)));
+        draft.exitPreset = activePreset;
+        draft.tpHitLevel = String(tpHitLevel);
+        draft.exitPrice = sanitizeDecimal(exitInp.value || draft.exitPrice);
+        draft.pnlUsdt = sanitizeSignedDecimal(pnlInp.value !== '' ? pnlInp.value : draft.pnlUsdt, 12);
         draft.note = String(noteInp.value || '').trim().slice(0, 600);
         if (draft.status !== 'OPEN' && !draft.closedAt) {
           draft.closedAt = new Date().toISOString();
@@ -35274,9 +36540,128 @@
         persistSavedSetups();
         closeJournalModal(false);
         renderSavedSetupsView();
-        showToast(isFa ? 'نتیجه واقعی معامله در ژورنال ثبت شد!' : 'Trade outcome saved to journal!');
+        showToast(isFa ? 'نتیجه معامله در ژورنال ثبت شد!' : 'Trade outcome saved to journal!');
       });
-      a11yModalController.activate('JOURNAL_MODAL', overlay, document.getElementById('journal-modal-card'), document.getElementById('inp-j-pnl'), function () { closeJournalModal(false); });
+
+      // Initial render (preserve existing saved manual numbers when reopening a closed trade!)
+      syncSmartUI(draft.status === 'OPEN' && !draft.pnlUsdt);
+      a11yModalController.activate('JOURNAL_MODAL', overlay, document.getElementById('journal-modal-card'), document.getElementById('btn-j-save'), function () { closeJournalModal(false); });
+    }
+
+    // Evaluate any compact calculator draft through the exact main calculator math engine without mutating global state
+    function evaluateCompactCalcDraft(draft) {
+      const tempKeys = [
+        'calcContext', 'pairSymbol', 'tradeType', 'protectionMode', 'intLevMode', 'capSolverChoice',
+        'exchange', 'makerFeeStr', 'takerFeeStr', 'mmrRateStr', 'slippageStr', 'step1OrderType',
+        'riskUsdtStr', 'targetLiqStr', 'stepCount', 'weightBasis',
+        'p1Str', 'w1Str', 'p2Str', 'w2Str', 'p3Str', 'w3Str',
+        'maxLeverage', 'lotRoundingEnabled'
+      ];
+      const backup = {};
+      tempKeys.forEach(function (k) { backup[k] = state[k]; });
+
+      let valInfo = null;
+      let res = null;
+      let tpInfo = null;
+
+      try {
+        const isSp = draft.marketType === 'SPOT';
+        state.calcContext = isSp ? 'SPOT' : 'FUTURES';
+        state.pairSymbol = draft.pairSymbol || '';
+        state.tradeType = isSp ? 'LONG' : (draft.tradeType === 'SHORT' ? 'SHORT' : 'LONG');
+        state.protectionMode = isSp ? 'CLASSIC_SL' : (draft.protectionMode === 'CLASSIC_SL' ? 'CLASSIC_SL' : 'ISO_SHIELD');
+        state.intLevMode = draft.intLevMode || 'AUTO_SAFE';
+        state.capSolverChoice = draft.capSolverChoice || 'KEEP_NO_SL';
+        state.exchange = draft.exchange || 'Binance';
+        state.makerFeeStr = String(draft.makerFeeStr !== undefined ? draft.makerFeeStr : '0.02');
+        state.takerFeeStr = String(draft.takerFeeStr !== undefined ? draft.takerFeeStr : '0.05');
+        state.mmrRateStr = isSp ? '0' : String(draft.mmrRateStr !== undefined ? draft.mmrRateStr : '0.4');
+        state.slippageStr = String(draft.slippageStr !== undefined ? draft.slippageStr : '0');
+        state.step1OrderType = draft.step1OrderType === 'MARKET' ? 'MARKET' : 'LIMIT';
+        state.riskUsdtStr = String(draft.riskUsdtStr || '');
+        state.targetLiqStr = String(draft.targetLiqStr || '');
+        state.stepCount = Math.max(1, Math.min(3, parseInt(draft.stepCount, 10) || 1));
+        state.weightBasis = draft.weightBasis === 'COIN' ? 'COIN' : 'USDT';
+        state.p1Str = String(draft.p1Str || '');
+        state.w1Str = String(draft.w1Str || '100');
+        state.p2Str = String(draft.p2Str || '');
+        state.w2Str = String(draft.w2Str || '0');
+        state.p3Str = String(draft.p3Str || '');
+        state.w3Str = String(draft.w3Str || '0');
+        state.maxLeverage = isSp ? 1 : Math.max(1, Math.min(200, Number(draft.maxLeverage) || 125));
+        state.lotRoundingEnabled = Boolean(draft.lotRoundingEnabled);
+
+        valInfo = evaluateLadderValidation();
+        if (valInfo && valInfo.errors.length === 0 && valInfo.isWeightValid) {
+          res = solvePositionEngine();
+        }
+        if (res) {
+          const isLong = state.tradeType === 'LONG';
+          const exitFeeType = draft.tpExitFeeType === 'TAKER' ? 'TAKER' : 'MAKER';
+          const exitFeeRate = exitFeeType === 'TAKER' ? res.takerFee : res.makerFee;
+          const remMode = draft.tpRemainderMode === 'OPEN_RUNNER' ? 'OPEN_RUNNER' : 'BE_STOP';
+          if (draft.tpMode !== 'MULTI') {
+            const tpVal = toNum(draft.tpPriceStr);
+            if (tpVal > 0 && (isLong ? tpVal > res.avgEntry : tpVal < res.avgEntry)) {
+              const gross = isLong ? res.finalQty * (tpVal - res.avgEntry) : res.finalQty * (res.avgEntry - tpVal);
+              const exFee = res.finalQty * tpVal * exitFeeRate;
+              const net = gross - res.entryFeeTotal - exFee;
+              const rr = valInfo.risk > 0 ? (net / valInfo.risk) : 0;
+              tpInfo = {
+                mode: 'SINGLE',
+                tpPrice: tpVal,
+                blendedPrice: tpVal,
+                netProfit: net,
+                rr: rr,
+                targets: [{ index: 1, price: tpVal, pct: 100, netProfit: net, rr: rr }]
+              };
+            }
+          } else {
+            const rows = [
+              { index: 1, price: toNum(draft.tp1Str), pct: toNum(draft.tp1PctStr) },
+              { index: 2, price: toNum(draft.tp2Str), pct: toNum(draft.tp2PctStr) },
+              { index: 3, price: toNum(draft.tp3Str), pct: toNum(draft.tp3PctStr) }
+            ];
+            const validTargets = [];
+            let totNet = 0, wPxSum = 0, qClosed = 0, pctSum = 0;
+            rows.forEach(function (rw) {
+              if (rw.price <= 0 || rw.pct <= 0) return;
+              if (isLong ? (rw.price <= res.avgEntry) : (rw.price >= res.avgEntry)) return;
+              const frac = rw.pct / 100.0;
+              const qi = res.finalQty * frac;
+              const gi = isLong ? qi * (rw.price - res.avgEntry) : qi * (res.avgEntry - rw.price);
+              const efi = res.entryFeeTotal * frac;
+              const xfi = qi * rw.price * exitFeeRate;
+              const ni = gi - efi - xfi;
+              totNet += ni;
+              wPxSum += qi * rw.price;
+              qClosed += qi;
+              pctSum += rw.pct;
+              validTargets.push({ index: rw.index, price: rw.price, pct: rw.pct, netProfit: ni });
+            });
+            if (validTargets.length > 0) {
+              const remFrac = Math.max(0, 1 - Math.min(1, pctSum / 100.0));
+              if (remFrac > 0.0005 && remMode !== 'OPEN_RUNNER') {
+                totNet -= (res.finalQty * remFrac * res.avgEntry * res.takerFee + res.entryFeeTotal * remFrac);
+              }
+              const blended = qClosed > 0 ? (wPxSum / qClosed) : validTargets[0].price;
+              const rr = valInfo.risk > 0 ? (totNet / valInfo.risk) : 0;
+              tpInfo = {
+                mode: 'MULTI',
+                tpPrice: blended,
+                blendedPrice: blended,
+                netProfit: totNet,
+                rr: rr,
+                targets: validTargets
+              };
+            }
+          }
+          res.tpInfo = tpInfo;
+        }
+      } finally {
+        tempKeys.forEach(function (k) { state[k] = backup[k]; });
+      }
+      return { valInfo: valInfo, res: res, tpInfo: tpInfo };
     }
 
     function openSetupEditModal(itemId, fromHistory) {
@@ -35287,147 +36672,373 @@
 
       const isFa = state.lang === 'fa';
       state.editingJournalId = itemId;
+      const snap = (activeItem.snapshot && typeof activeItem.snapshot === 'object') ? activeItem.snapshot : {};
+      const allExchanges = getAllExchanges();
+      const initIsSpot = Boolean(activeItem.marketType === 'SPOT' || activeItem.tradeType === 'SPOT');
+      const initSc = Math.max(1, Math.min(3, parseInt(activeItem.stepCount || snap.stepCount || 1, 10) || 1));
 
-      const isSpotItem = (activeItem.marketType === 'SPOT' || activeItem.tradeType === 'SPOT');
+      const fallbackExObj = allExchanges.find(function (x) { return x.id === (activeItem.exchange || snap.exchange || 'Binance'); }) || allExchanges[0];
+      const defMaker = initIsSpot ? (fallbackExObj.spotMaker || '0.10') : (fallbackExObj.maker || '0.02');
+      const defTaker = initIsSpot ? (fallbackExObj.spotTaker || '0.10') : (fallbackExObj.taker || '0.05');
+      const defMmr = initIsSpot ? '0' : (fallbackExObj.mmr || '0.4');
+
+      const stData = Array.isArray(activeItem.stepsData) ? activeItem.stepsData : [];
+      const initP1 = String(snap.p1Str || (stData[0] ? formatRawPrice(stData[0].price) : '') || activeItem.avgStr || '');
+      const initP2 = String(snap.p2Str || (stData[1] ? formatRawPrice(stData[1].price) : '') || '');
+      const initP3 = String(snap.p3Str || (stData[2] ? formatRawPrice(stData[2].price) : '') || '');
+      const initW1 = String(snap.w1Str || (initSc === 1 ? '100' : (initSc === 2 ? '40' : '20')));
+      const initW2 = String(snap.w2Str || (initSc === 2 ? '60' : (initSc === 3 ? '30' : '0')));
+      const initW3 = String(snap.w3Str || (initSc === 3 ? '50' : '0'));
+
       const draft = {
-        pairSymbol: activeItem.pairSymbol || '',
-        tradeType: isSpotItem ? 'SPOT' : (activeItem.tradeType === 'SHORT' ? 'SHORT' : 'LONG'),
-        exchange: activeItem.exchange || 'Binance',
-        execIntLev: isSpotItem ? '1' : String(activeItem.execIntLev || 1),
-        riskUsdtStr: String(activeItem.riskUsdtStr || ''),
-        avgStr: String(activeItem.avgStr || ''),
-        liqStr: String(activeItem.liqStr || ''),
-        tpPriceStr: String((activeItem.snapshot && activeItem.snapshot.tpPriceStr) || ''),
-        stepCount: Math.max(1, Math.min(3, parseInt(activeItem.stepCount || 1, 10)))
+        marketType: initIsSpot ? 'SPOT' : 'FUTURES',
+        pairSymbol: String(activeItem.pairSymbol || snap.pairSymbol || ''),
+        tradeType: initIsSpot ? 'LONG' : (activeItem.tradeType === 'SHORT' || snap.tradeType === 'SHORT' ? 'SHORT' : 'LONG'),
+        protectionMode: initIsSpot ? 'CLASSIC_SL' : (snap.protectionMode || activeItem.protectionMode || 'ISO_SHIELD'),
+        intLevMode: snap.intLevMode || 'AUTO_SAFE',
+        capSolverChoice: snap.capSolverChoice || 'KEEP_NO_SL',
+        exchange: String(activeItem.exchange || snap.exchange || 'Binance'),
+        makerFeeStr: String(snap.makerFeeStr !== undefined ? snap.makerFeeStr : defMaker),
+        takerFeeStr: String(snap.takerFeeStr !== undefined ? snap.takerFeeStr : defTaker),
+        mmrRateStr: String(snap.mmrRateStr !== undefined ? snap.mmrRateStr : defMmr),
+        slippageStr: String(snap.slippageStr !== undefined ? snap.slippageStr : '0'),
+        step1OrderType: snap.step1OrderType === 'MARKET' ? 'MARKET' : 'LIMIT',
+        maxLeverage: initIsSpot ? 1 : Math.max(1, Math.min(200, Number(snap.maxLeverage || activeItem.execIntLev || fallbackExObj.maxLev || 125))),
+        lotRoundingEnabled: snap.lotRoundingEnabled !== undefined ? Boolean(snap.lotRoundingEnabled) : Boolean(state.lotRoundingEnabled),
+        riskUsdtStr: String(activeItem.riskUsdtStr || snap.riskUsdtStr || ''),
+        targetLiqStr: String(snap.targetLiqStr || activeItem.liqStr || ''),
+        stepCount: initSc,
+        weightBasis: snap.weightBasis === 'COIN' ? 'COIN' : 'USDT',
+        p1Str: initP1, w1Str: initW1,
+        p2Str: initP2, w2Str: initW2,
+        p3Str: initP3, w3Str: initW3,
+        tpMode: (snap.tpMode === 'MULTI' || activeItem.tpMode === 'MULTI') ? 'MULTI' : 'SINGLE',
+        tpPriceStr: String(snap.tpPriceStr || ((activeItem.tpSummary && String(activeItem.tpSummary).indexOf('TP') === -1) ? activeItem.tpSummary : '')),
+        tpExitFeeType: (snap.tpExitFeeType || activeItem.tpExitFeeType || 'MAKER') === 'TAKER' ? 'TAKER' : 'MAKER',
+        tpRemainderMode: (snap.tpRemainderMode || activeItem.tpRemainderMode || 'BE_STOP') === 'OPEN_RUNNER' ? 'OPEN_RUNNER' : 'BE_STOP',
+        tp1Str: String(snap.tp1Str || ''), tp1PctStr: String(snap.tp1PctStr || '30'),
+        tp2Str: String(snap.tp2Str || ''), tp2PctStr: String(snap.tp2PctStr || '40'),
+        tp3Str: String(snap.tp3Str || ''), tp3PctStr: String(snap.tp3PctStr || '30')
       };
 
-      const exList = getAllExchanges().map(function (ex) {
-        return { id: ex.id, label: ex.isCustom ? (isFa ? 'دلخواه (Custom)' : 'Custom') : ex.label };
+      const exList = allExchanges.map(function (ex) {
+        return { id: ex.id, label: ex.isCustom ? (isFa ? 'سفارشی (Custom)' : 'Custom') : ex.label };
       });
-      const hasCurrentEx = exList.some(function (ex) { return ex.id === draft.exchange; });
-      if (!hasCurrentEx && draft.exchange) {
+      if (draft.exchange && !exList.some(function (ex) { return ex.id === draft.exchange; })) {
         exList.unshift({ id: draft.exchange, label: draft.exchange });
       }
 
-      const col = isSpotItem ? 'var(--cyan)' : (draft.tradeType === 'LONG' ? 'var(--emerald-bright)' : 'var(--ruby-bright)');
-      const symPrefix = draft.pairSymbol ? (escapeHtml(draft.pairSymbol) + ' · ') : '';
+      let advOpen = false;
+      let latestEval = null;
 
       overlay.innerHTML = `
-        <div class="journal-modal-card" id="setup-edit-modal-card">
-          <div class="journal-modal-head">
-            <div style="min-width:0;">
-              <div id="journal-modal-title" style="font-size:13.5px;font-weight:900;color:var(--emerald-bright);">
-                ✏️ ${isFa ? 'ویرایش پارامترهای ستاپ' : 'Edit Setup Parameters'}
+        <div class="journal-modal-card se-full-card" id="setup-edit-modal-card">
+          <!-- Sticky Top Header + Live Calculator Preview Strip -->
+          <div class="se-sticky-top">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="min-width:0;">
+                <div id="journal-modal-title" style="font-size:13.5px;font-weight:900;color:#FFFFFF;">
+                  ✏️ ${isFa ? 'ویرایش کامل ستاپ (ماشین‌حساب فشرده)' : 'Compact Full Calculator Editor'}
+                </div>
+                <div id="se-live-subtitle" class="mono" style="font-size:10.8px;font-weight:800;color:var(--emerald-bright);margin-top:2px;">—</div>
               </div>
-              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px;">
-                <span id="se-live-preview" class="mono" style="font-size:11.5px;font-weight:800;color:${col};">${symPrefix}${draft.tradeType} · ${escapeHtml(draft.execIntLev)}x</span>
+              <button type="button" id="btn-se-modal-x" class="journal-modal-close" aria-label="Close">✕</button>
+            </div>
+
+            <div class="se-live-strip" id="se-live-strip">
+              <div class="se-ls-item">
+                <span class="se-ls-k">${isFa ? 'اهرم' : 'Lev'}</span>
+                <span id="se-out-lev" class="se-ls-v mono">—</span>
+              </div>
+              <div class="se-ls-item">
+                <span class="se-ls-k">${isFa ? 'میانگین' : 'Avg'}</span>
+                <span id="se-out-avg" class="se-ls-v mono" style="color:var(--cyan);">—</span>
+              </div>
+              <div class="se-ls-item">
+                <span id="se-out-stop-lbl" class="se-ls-k">${isFa ? 'لیکوئید' : 'Liq'}</span>
+                <span id="se-out-stop" class="se-ls-v mono" style="color:var(--ruby-bright);">—</span>
+              </div>
+              <div class="se-ls-item">
+                <span class="se-ls-k">${isFa ? 'حجم کل' : 'Size'}</span>
+                <span id="se-out-size" class="se-ls-v mono">—</span>
               </div>
             </div>
-            <button type="button" id="btn-se-modal-x" class="journal-modal-close" aria-label="Close">✕</button>
+            <div id="se-status-line" class="se-status-line" style="display:none;"></div>
           </div>
 
-          <!-- Direction Toggle -->
-          ${isSpotItem ? `
-            <div style="margin-bottom:10px;padding:7px 10px;border-radius:10px;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.32);font-size:11.5px;font-weight:800;color:var(--cyan);">
-              💎 ${isFa ? 'ستاپ معاملاتی اسپات (خرید ۱x · بدون اهرم)' : 'Spot Buy Setup (1x · No Leverage)'}
-            </div>
-          ` : `
-            <div class="field-label" style="font-size:11px;margin-bottom:5px;">${isFa ? 'جهت معامله' : 'Trade Direction'}</div>
-            <div class="setup-edit-dir-row">
-              <button type="button" id="btn-se-long" class="dir-btn ${draft.tradeType === 'LONG' ? 'active-long' : ''}">
-                ${isFa ? 'لانگ (LONG ▲)' : 'LONG ▲'}
-              </button>
-              <button type="button" id="btn-se-short" class="dir-btn ${draft.tradeType === 'SHORT' ? 'active-short' : ''}">
-                ${isFa ? 'شورت (SHORT ▼)' : 'SHORT ▼'}
-              </button>
-            </div>
-          `}
+          <!-- Compact Scrollable All-in-One Calculator Form -->
+          <div class="se-scroll-body">
+            <!-- Section 1: Market, Direction, Protection & Exchange -->
+            <div class="se-group-box">
+              <div class="se-group-head">
+                <span class="se-group-title">① ${isFa ? 'بازار، جهت و صرافی' : 'Market, Direction & Exchange'}</span>
+              </div>
 
-          <!-- Pair Symbol + Exchange -->
-          <div class="setup-edit-grid-2">
-            <div>
-              <label for="inp-se-pair" class="field-label" style="font-size:11px;margin-bottom:4px;">${isFa ? 'جفت ارز (اختیاری)' : 'Pair Symbol'}</label>
-              <div class="input-shell compact">
-                <input id="inp-se-pair" class="num-input" style="text-align:left;text-transform:uppercase;" type="text" maxlength="24" value="${escapeHtml(draft.pairSymbol)}" placeholder="BTCUSDT" />
+              <div class="setup-edit-grid-2" style="margin-bottom:0;gap:7px;">
+                <div class="se-seg-mini" id="se-mkt-seg">
+                  <button type="button" data-semkt="FUTURES">${isFa ? 'فیوچرز' : 'Futures'}</button>
+                  <button type="button" data-semkt="SPOT">${isFa ? 'اسپات 1x' : 'Spot 1x'}</button>
+                </div>
+                <div class="se-seg-mini" id="se-dir-seg">
+                  <button type="button" data-sedir="LONG">${isFa ? 'لانگ ▲' : 'LONG ▲'}</button>
+                  <button type="button" data-sedir="SHORT">${isFa ? 'شورت ▼' : 'SHORT ▼'}</button>
+                </div>
+              </div>
+
+              <div id="se-prot-wrap" class="se-seg-mini">
+                <button type="button" data-seprot="ISO_SHIELD">🛡️ ${isFa ? 'سپر لیکوئید ایزوله' : 'Isolated Shield'}</button>
+                <button type="button" data-seprot="CLASSIC_SL">🎯 ${isFa ? 'استاپ‌لاس کلاسیک' : 'Classic Stop-Loss'}</button>
+              </div>
+
+              <div class="setup-edit-grid-2" style="margin-bottom:0;gap:7px;">
+                <div>
+                  <label for="inp-se-pair" class="se-field-lbl">${isFa ? 'جفت ارز' : 'Pair Symbol'}</label>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-pair" class="num-input" style="text-align:left;text-transform:uppercase;" type="text" maxlength="24" value="${escapeHtml(draft.pairSymbol)}" placeholder="BTCUSDT" />
+                  </div>
+                </div>
+                <div>
+                  <label for="inp-se-ex" class="se-field-lbl">${isFa ? 'صرافی' : 'Exchange'}</label>
+                  <div class="input-shell se-input-shell native-dir">
+                    <select id="inp-se-ex" class="modal-select-native" style="font-size:11.8px;">
+                      ${exList.map(function (ex) {
+                        const sel = ex.id === draft.exchange ? 'selected' : '';
+                        return `<option value="${escapeHtml(ex.id)}" ${sel}>${escapeHtml(ex.label)}</option>`;
+                      }).join('')}
+                    </select>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div>
-              <label for="inp-se-ex" class="field-label" style="font-size:11px;margin-bottom:4px;">${isFa ? 'صرافی' : 'Exchange'}</label>
-              <div class="input-shell compact native-dir">
-                <select id="inp-se-ex" class="modal-select-native">
-                  ${exList.map(function (ex) {
-                    const sel = ex.id === draft.exchange ? 'selected' : '';
-                    return `<option value="${escapeHtml(ex.id)}" ${sel}>${escapeHtml(ex.label)}</option>`;
-                  }).join('')}
-                </select>
+            <!-- Section 2: Risk & Target Liq / Stop-Loss -->
+            <div class="se-group-box">
+              <div class="se-group-head">
+                <span class="se-group-title">② ${isFa ? 'ریسک و مرز ابطال' : 'Risk & Stop / Liquidation'}</span>
               </div>
+              <div class="setup-edit-grid-2" style="margin-bottom:0;gap:7px;">
+                <div>
+                  <label for="inp-se-risk" class="se-field-lbl">${isFa ? 'ریسک / مارجین (USDT)' : 'Risk Budget (USDT)'}</label>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-risk" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.riskUsdtStr)}" placeholder="100" />
+                    <span class="unit-tag">$</span>
+                  </div>
+                </div>
+                <div>
+                  <label id="lbl-se-liq" for="inp-se-liq" class="se-field-lbl">${isFa ? 'قیمت هدف لیکوئید' : 'Target Liq Price'}</label>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-liq" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.targetLiqStr)}" placeholder="0" />
+                    <span class="unit-tag">$</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="se-slippage-wrap" style="display:none;">
+                <div class="se-micro-bar">
+                  <span class="se-field-lbl" style="margin:0;">${isFa ? 'لغزش استاپ (Slippage %)' : 'Stop Slippage (%)'}</span>
+                  <div style="display:inline-flex;align-items:center;gap:4px;">
+                    ${['0', '0.1', '0.2', '0.5'].map(function (slv) {
+                      return '<button type="button" class="se-pill-btn mono" data-seslip="' + slv + '">' + slv + '%</button>';
+                    }).join('')}
+                    <div class="input-shell se-input-shell" style="width:62px;min-height:26px!important;height:26px;">
+                      <input id="inp-se-slip" class="num-input" style="font-size:11px!important;text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.slippageStr)}" />
+                      <span class="unit-tag">%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Entry Steps & Percentages -->
+            <div class="se-group-box">
+              <div class="se-group-head">
+                <span class="se-group-title">③ ${isFa ? 'پله‌های ورود و درصدها' : 'Entry Steps & Weights'}</span>
+                <div class="se-seg-mini" id="se-steps-seg" style="width:124px;">
+                  <button type="button" data-sestep="1">${isFa ? '۱ پله' : '1'}</button>
+                  <button type="button" data-sestep="2">${isFa ? '۲ پله' : '2'}</button>
+                  <button type="button" data-sestep="3">${isFa ? '۳ پله' : '3'}</button>
+                </div>
+              </div>
+
+              <div class="se-micro-bar">
+                <button type="button" id="btn-se-s1order" class="se-pill-btn"></button>
+                <div id="se-wbasis-wrap" style="display:inline-flex;align-items:center;gap:4px;">
+                  <button type="button" id="btn-se-wbasis" class="se-pill-btn"></button>
+                  <button type="button" id="btn-se-wsum" class="se-pill-btn mono">100% ✓</button>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div class="se-step-row" id="se-row-s1">
+                  <span class="se-step-tag">${isFa ? 'پله ۱' : 'Step 1'}</span>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-p1" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.p1Str)}" placeholder="${isFa ? 'قیمت ۱' : 'Price 1'}" />
+                    <span class="unit-tag">$</span>
+                  </div>
+                  <div class="input-shell se-input-shell" id="se-w1-shell">
+                    <input id="inp-se-w1" class="num-input" style="text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.w1Str)}" />
+                    <span class="unit-tag">%</span>
+                  </div>
+                </div>
+
+                <div class="se-step-row" id="se-row-s2">
+                  <span class="se-step-tag">${isFa ? 'پله ۲' : 'Step 2'}</span>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-p2" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.p2Str)}" placeholder="${isFa ? 'قیمت ۲' : 'Price 2'}" />
+                    <span class="unit-tag">$</span>
+                  </div>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-w2" class="num-input" style="text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.w2Str)}" />
+                    <span class="unit-tag">%</span>
+                  </div>
+                </div>
+
+                <div class="se-step-row" id="se-row-s3">
+                  <span class="se-step-tag">${isFa ? 'پله ۳' : 'Step 3'}</span>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-p3" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.p3Str)}" placeholder="${isFa ? 'قیمت ۳' : 'Price 3'}" />
+                    <span class="unit-tag">$</span>
+                  </div>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-w3" class="num-input" style="text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.w3Str)}" />
+                    <span class="unit-tag">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="se-wpresets-bar" class="se-micro-bar" style="gap:4px;"></div>
+            </div>
+
+            <!-- Section 4: Take Profit (Single / Multi) -->
+            <div class="se-group-box">
+              <div class="se-group-head">
+                <span class="se-group-title">④ ${isFa ? 'حد سود (Take Profit)' : 'Take Profit'}</span>
+                <div style="display:inline-flex;align-items:center;gap:5px;">
+                  <div class="se-seg-mini" id="se-tpmode-seg">
+                    <button type="button" data-setpmode="SINGLE">${isFa ? 'تک‌پله' : 'Single'}</button>
+                    <button type="button" data-setpmode="MULTI">${isFa ? 'چندپله' : 'Multi'}</button>
+                  </div>
+                  <button type="button" id="btn-se-tpfee" class="se-pill-btn mono"></button>
+                </div>
+              </div>
+
+              <div id="se-tp-single-wrap">
+                <div class="setup-edit-grid-2" style="margin-bottom:0;gap:7px;align-items:center;">
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-tp" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.tpPriceStr)}" placeholder="${isFa ? 'قیمت حد سود (اختیاری)' : 'TP Price (Opt.)'}" />
+                    <span class="unit-tag">$</span>
+                  </div>
+                  <div id="se-tp-live-badge" class="mono" style="font-size:11px;font-weight:800;color:var(--emerald-bright);text-align:center;padding:6px 8px;border-radius:8px;background:rgba(5,185,113,0.09);border:1px solid rgba(52,232,158,0.22);">—</div>
+                </div>
+              </div>
+
+              <div id="se-tp-multi-wrap" style="display:none;flex-direction:column;gap:6px;">
+                <div class="se-tp-row">
+                  <span class="se-step-tag mono" style="color:var(--emerald-bright);">TP1</span>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-tp1" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.tp1Str)}" placeholder="${isFa ? 'قیمت ۱' : 'Price 1'}" />
+                    <span class="unit-tag">$</span>
+                  </div>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-tp1p" class="num-input" style="text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.tp1PctStr)}" />
+                    <span class="unit-tag">%</span>
+                  </div>
+                </div>
+                <div class="se-tp-row">
+                  <span class="se-step-tag mono" style="color:var(--emerald-bright);">TP2</span>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-tp2" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.tp2Str)}" placeholder="${isFa ? 'قیمت ۲' : 'Price 2'}" />
+                    <span class="unit-tag">$</span>
+                  </div>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-tp2p" class="num-input" style="text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.tp2PctStr)}" />
+                    <span class="unit-tag">%</span>
+                  </div>
+                </div>
+                <div class="se-tp-row">
+                  <span class="se-step-tag mono" style="color:var(--emerald-bright);">TP3</span>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-tp3" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.tp3Str)}" placeholder="${isFa ? 'قیمت ۳' : 'Price 3'}" />
+                    <span class="unit-tag">$</span>
+                  </div>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-tp3p" class="num-input" style="text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.tp3PctStr)}" />
+                    <span class="unit-tag">%</span>
+                  </div>
+                </div>
+                <div class="se-micro-bar">
+                  <button type="button" id="btn-se-tprem" class="se-pill-btn"></button>
+                  <span id="se-tpmulti-live" class="mono" style="font-size:10.6px;font-weight:800;color:var(--emerald-bright);">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 5: Collapsible Advanced Calculator Settings -->
+            <button type="button" id="btn-se-adv-toggle" class="jm-drawer-toggle" style="margin-bottom:0;">
+              <span>⚙️ ${isFa ? 'تنظیمات پیشرفته (کارمزد، MMR، سقف اهرم، رند کردن)' : 'Advanced Settings (Fees, MMR, Max Lev, Rounding)'}</span>
+              <span id="se-adv-chev">▾</span>
+            </button>
+            <div id="se-adv-body" class="se-group-box" style="display:none;">
+              <div class="se-adv-grid-3">
+                <div>
+                  <label for="inp-se-maker" class="se-field-lbl">Maker (%)</label>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-maker" class="num-input" style="text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.makerFeeStr)}" />
+                  </div>
+                </div>
+                <div>
+                  <label for="inp-se-taker" class="se-field-lbl">Taker (%)</label>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-taker" class="num-input" style="text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.takerFeeStr)}" />
+                  </div>
+                </div>
+                <div id="se-mmr-col">
+                  <label for="inp-se-mmr" class="se-field-lbl">MMR (%)</label>
+                  <div class="input-shell se-input-shell">
+                    <input id="inp-se-mmr" class="num-input" style="text-align:center;" type="text" inputmode="decimal" value="${escapeHtml(draft.mmrRateStr)}" />
+                  </div>
+                </div>
+              </div>
+
+              <div id="se-fut-adv-wrap" style="display:flex;flex-direction:column;gap:8px;">
+                <div>
+                  <div class="se-micro-bar" style="margin-bottom:2px;">
+                    <span class="se-field-lbl" style="margin:0;">${isFa ? 'سقف اهرم صرافی (Max Lev)' : 'Exchange Max Leverage'}</span>
+                    <strong id="se-maxlev-val" class="mono" style="font-size:11.5px;color:var(--cyan);">${Math.round(draft.maxLeverage)}x</strong>
+                  </div>
+                  <input id="inp-se-maxlev" class="fintech-slider" type="range" min="1" max="125" step="1" value="${Math.round(draft.maxLeverage)}" style="margin:3px 0;" />
+                </div>
+
+                <div id="se-intlev-wrap">
+                  <span class="se-field-lbl">${isFa ? 'گرد کردن اهرم صحیح (ایزوله)' : 'Integer Leverage Mode'}</span>
+                  <div class="se-seg-mini" id="se-intlev-seg">
+                    <button type="button" data-seintlev="AUTO_SAFE">${isFa ? 'ایمن خودکار' : 'Auto Safe'}</button>
+                    <button type="button" data-seintlev="CEIL">${isFa ? 'سقف (بالا)' : 'Ceil'}</button>
+                    <button type="button" data-seintlev="FLOOR">${isFa ? 'کف (پایین)' : 'Floor'}</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="se-field-lbl">${isFa ? 'در صورت عبور از سقف اهرم صرافی' : 'If Required Lev > Exchange Cap'}</span>
+                  <div class="se-seg-mini" id="se-cap-seg">
+                    <button type="button" data-secap="KEEP_NO_SL">${isFa ? 'حفظ سپر بدون استاپ' : 'Keep No-SL Shield'}</button>
+                    <button type="button" data-secap="MANUAL_SL">${isFa ? 'استاپ‌لاس دستی' : 'Use Manual SL'}</button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="se-check-row">
+                <span>${isFa ? 'رند کردن مقدار ارز مطابق گام صرافی (Lot Rounding)' : 'Exchange Lot-Size Step Rounding'}</span>
+                <input id="chk-se-lot" type="checkbox" ${draft.lotRoundingEnabled ? 'checked' : ''} style="accent-color:var(--emerald-bright);width:15px;height:15px;" />
+              </label>
             </div>
           </div>
 
-          <!-- Risk + Leverage -->
-          <div class="setup-edit-grid-2">
-            <div>
-              <label for="inp-se-risk" class="field-label" style="font-size:11px;margin-bottom:4px;">${isFa ? 'ریسک / مارجین (USDT)' : 'Risk / Margin'}</label>
-              <div class="input-shell compact">
-                <input id="inp-se-risk" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.riskUsdtStr)}" placeholder="100" />
-                <span class="unit-tag">USDT</span>
-              </div>
-            </div>
-
-            <div>
-              <label for="inp-se-lev" class="field-label" style="font-size:11px;margin-bottom:4px;">${isFa ? 'اهرم ایزوله' : 'Isolated Leverage'}</label>
-              <div class="input-shell compact">
-                <input id="inp-se-lev" class="num-input" type="text" inputmode="numeric" value="${escapeHtml(draft.execIntLev)}" placeholder="10" />
-                <span class="unit-tag">x</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Avg Entry + Liq / Stop -->
-          <div class="setup-edit-grid-2">
-            <div>
-              <label for="inp-se-avg" class="field-label" style="font-size:11px;margin-bottom:4px;">${isFa ? 'میانگین ورود (Avg)' : 'Avg Entry Price'}</label>
-              <div class="input-shell compact">
-                <input id="inp-se-avg" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.avgStr)}" placeholder="95000" />
-                <span class="unit-tag">$</span>
-              </div>
-            </div>
-
-            <div>
-              <label for="inp-se-liq" class="field-label" style="font-size:11px;margin-bottom:4px;">${isFa ? 'قیمت لیکوئید / حد ضرر' : 'Liq / Stop Price'}</label>
-              <div class="input-shell compact">
-                <input id="inp-se-liq" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.liqStr)}" placeholder="90000" />
-                <span class="unit-tag">$</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Take Profit + Steps Count -->
-          <div class="setup-edit-grid-2" style="margin-bottom:14px;">
-            <div>
-              <label for="inp-se-tp" class="field-label" style="font-size:11px;margin-bottom:4px;">${isFa ? 'حد سود (اختیاری)' : 'Take Profit (Opt.)'}</label>
-              <div class="input-shell compact">
-                <input id="inp-se-tp" class="num-input" type="text" inputmode="decimal" value="${escapeHtml(draft.tpPriceStr)}" placeholder="—" />
-                <span class="unit-tag">$</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="field-label" style="font-size:11px;margin-bottom:4px;">${isFa ? 'تعداد پله‌ها' : 'Entry Steps'}</div>
-              <div class="quick-chips" style="margin-top:0;min-height:40px;align-items:stretch;" id="se-steps-group">
-                ${[1, 2, 3].map(function (n) {
-                  const act = draft.stepCount === n ? 'active-cyan' : '';
-                  return `<button type="button" class="q-chip ${act}" data-sestep="${n}" style="min-width:0;min-height:38px;">${n}</button>`;
-                }).join('')}
-              </div>
-            </div>
-          </div>
-
-          <div class="ex-edit-btns-row">
+          <!-- Sticky Bottom Save / Cancel Bar -->
+          <div class="se-sticky-foot">
             <button type="button" id="btn-se-cancel" class="btn-icon">${isFa ? 'انصراف' : 'Cancel'}</button>
-            <button type="button" id="btn-se-save" class="btn-fix" style="flex:0 1 auto;min-width:155px;">
-              ✓ ${isFa ? 'ذخیره تغییرات' : 'Save Changes'}
+            <button type="button" id="btn-se-save" class="btn-fix" style="flex:1 1 auto;min-height:40px;">
+              ✓ ${isFa ? 'ذخیره و بازمحاسبه ستاپ' : 'Save & Recalculate Setup'}
             </button>
           </div>
         </div>
@@ -35440,133 +37051,556 @@
       }
       syncTelegramBackButton();
 
-      const pairInp = document.getElementById('inp-se-pair');
-      const exSel = document.getElementById('inp-se-ex');
-      const riskInp = document.getElementById('inp-se-risk');
-      const levInp = document.getElementById('inp-se-lev');
-      const avgInp = document.getElementById('inp-se-avg');
-      const liqInp = document.getElementById('inp-se-liq');
-      const tpInp = document.getElementById('inp-se-tp');
-      const longBtn = document.getElementById('btn-se-long');
-      const shortBtn = document.getElementById('btn-se-short');
-      const previewEl = document.getElementById('se-live-preview');
+      const getEl = function (id) { return document.getElementById(id); };
+      const pairInp = getEl('inp-se-pair');
+      const exSel = getEl('inp-se-ex');
+      const riskInp = getEl('inp-se-risk');
+      const liqInp = getEl('inp-se-liq');
+      const slipInp = getEl('inp-se-slip');
+      const p1Inp = getEl('inp-se-p1'), w1Inp = getEl('inp-se-w1');
+      const p2Inp = getEl('inp-se-p2'), w2Inp = getEl('inp-se-w2');
+      const p3Inp = getEl('inp-se-p3'), w3Inp = getEl('inp-se-w3');
+      const tpInp = getEl('inp-se-tp');
+      const tp1Inp = getEl('inp-se-tp1'), tp1pInp = getEl('inp-se-tp1p');
+      const tp2Inp = getEl('inp-se-tp2'), tp2pInp = getEl('inp-se-tp2p');
+      const tp3Inp = getEl('inp-se-tp3'), tp3pInp = getEl('inp-se-tp3p');
+      const makerInp = getEl('inp-se-maker'), takerInp = getEl('inp-se-taker'), mmrInp = getEl('inp-se-mmr');
+      const maxLevSlider = getEl('inp-se-maxlev');
+      const lotChk = getEl('chk-se-lot');
 
-      if (isSpotItem && levInp) {
-        levInp.value = '1';
-        levInp.disabled = true;
-      }
-      const refreshPreview = function () {
-        const p = String(pairInp.value || '').trim().toUpperCase();
-        const l = isSpotItem ? '1' : (String(levInp.value || '').replace(/[^0-9]/g, '') || '1');
-        previewEl.textContent = (p ? (p + ' · ') : '') + draft.tradeType + ' · ' + l + 'x';
-        previewEl.style.color = isSpotItem ? 'var(--cyan)' : (draft.tradeType === 'LONG' ? 'var(--emerald-bright)' : 'var(--ruby-bright)');
-      };
+      const syncAllCompactUI = function () {
+        const isSp = draft.marketType === 'SPOT';
+        const isIso = (!isSp && draft.protectionMode === 'ISO_SHIELD');
 
-      overlay.onclick = function (ev) {
-        if (ev.target === overlay) closeJournalModal(false);
-      };
-      document.getElementById('btn-se-modal-x').addEventListener('click', function () {
-        closeJournalModal(false);
-      });
-      document.getElementById('btn-se-cancel').addEventListener('click', function () {
-        closeJournalModal(false);
-      });
-
-      if (longBtn && shortBtn) {
-        longBtn.addEventListener('click', function () {
-          draft.tradeType = 'LONG';
-          longBtn.classList.add('active-long');
-          shortBtn.classList.remove('active-short');
-          refreshPreview();
+        // Market / Direction / Protection visibility & active states
+        Array.from(overlay.querySelectorAll('[data-semkt]')).forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-semkt') === draft.marketType);
         });
-        shortBtn.addEventListener('click', function () {
-          draft.tradeType = 'SHORT';
-          shortBtn.classList.add('active-short');
-          longBtn.classList.remove('active-long');
-          refreshPreview();
-        });
-      }
-
-      Array.from(overlay.querySelectorAll('[data-sestep]')).forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          draft.stepCount = parseInt(btn.getAttribute('data-sestep'), 10) || 1;
-          Array.from(overlay.querySelectorAll('[data-sestep]')).forEach(function (b2) {
-            b2.classList.toggle('active-cyan', parseInt(b2.getAttribute('data-sestep'), 10) === draft.stepCount);
+        const dirSeg = getEl('se-dir-seg');
+        if (dirSeg) {
+          dirSeg.style.opacity = isSp ? '0.35' : '1';
+          dirSeg.style.pointerEvents = isSp ? 'none' : 'auto';
+          Array.from(dirSeg.querySelectorAll('[data-sedir]')).forEach(function (b) {
+            const d = b.getAttribute('data-sedir');
+            b.className = (!isSp && d === draft.tradeType) ? (d === 'LONG' ? 'active-long' : 'active-short') : '';
           });
-        });
-      });
-
-      pairInp.addEventListener('input', refreshPreview);
-      levInp.addEventListener('input', function () {
-        const clean = levInp.value.replace(/[^0-9]/g, '').slice(0, 3);
-        if (levInp.value !== clean) levInp.value = clean;
-        refreshPreview();
-      });
-
-      [riskInp, avgInp, liqInp, tpInp].forEach(function (inp) {
-        inp.addEventListener('input', function () {
-          const clean = sanitizeDecimal(inp.value);
-          if (inp.value !== clean) inp.value = clean;
-        });
-      });
-
-      document.getElementById('btn-se-save').addEventListener('click', function () {
-        const newPair = String(pairInp.value || '').trim().toUpperCase().replace(/[^A-Z0-9._/-]/g, '');
-        const newEx = String(exSel.value || activeItem.exchange || 'Binance');
-        const newRiskStr = sanitizeDecimal(riskInp.value);
-        const newAvgStr = sanitizeDecimal(avgInp.value);
-        const newLiqStr = sanitizeDecimal(liqInp.value);
-        const newTpStr = sanitizeDecimal(tpInp.value);
-        const newLev = isSpotItem ? 1 : Math.max(1, Math.min(200, parseInt(levInp.value.replace(/[^0-9]/g, ''), 10) || 0));
-
-        if (toNum(newRiskStr) <= 0 || toNum(newAvgStr) <= 0 || toNum(newLiqStr) <= 0 || newLev <= 0) {
-          showToast(isFa
-            ? 'لطفاً مقادیر معتبر برای ریسک، میانگین ورود و حد ضرر/لیکوئید وارد کنید.'
-            : 'Please enter valid numbers for Risk, Avg Entry, and SL/Liq.');
-          return;
+        }
+        const protWrap = getEl('se-prot-wrap');
+        if (protWrap) {
+          protWrap.style.display = isSp ? 'none' : 'flex';
+          Array.from(protWrap.querySelectorAll('[data-seprot]')).forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-seprot') === draft.protectionMode);
+          });
         }
 
-        activeItem.pairSymbol = newPair;
-        activeItem.tradeType = isSpotItem ? 'SPOT' : draft.tradeType;
-        if (isSpotItem) activeItem.marketType = 'SPOT';
-        activeItem.exchange = newEx;
-        activeItem.execIntLev = newLev;
-        activeItem.riskUsdtStr = newRiskStr;
-        activeItem.avgStr = newAvgStr;
-        activeItem.liqStr = newLiqStr;
-        activeItem.stepCount = draft.stepCount;
+        // Stop label & slippage row
+        const lblLiq = getEl('lbl-se-liq');
+        if (lblLiq) lblLiq.textContent = isIso ? (isFa ? 'قیمت هدف لیکوئید' : 'Target Liq Price') : (isFa ? 'قیمت حد ضرر (SL)' : 'Stop-Loss Price');
+        const slipWrap = getEl('se-slippage-wrap');
+        if (slipWrap) slipWrap.style.display = isIso ? 'none' : 'block';
+        Array.from(overlay.querySelectorAll('[data-seslip]')).forEach(function (b) {
+          b.classList.toggle('active', String(toNum(draft.slippageStr)) === String(toNum(b.getAttribute('data-seslip'))));
+        });
 
-        const rkNum = toNum(newRiskStr);
-        const avgNum = toNum(newAvgStr);
-        const slNum = toNum(newLiqStr);
-        if (isSpotItem && rkNum > 0 && avgNum > slNum && slNum > 0) {
-          const estQty = rkNum / (avgNum - slNum);
-          activeItem.qtyNum = Number(estQty.toFixed(6));
-          activeItem.notionalNum = Number((estQty * avgNum).toFixed(2));
-        } else if (rkNum > 0 && newLev > 0) {
-          activeItem.notionalNum = Number((rkNum * newLev).toFixed(2));
-          if (avgNum > 0) {
-            activeItem.qtyNum = Number((activeItem.notionalNum / avgNum).toFixed(6));
+        // Step rows & controls
+        Array.from(overlay.querySelectorAll('[data-sestep]')).forEach(function (b) {
+          b.classList.toggle('active', parseInt(b.getAttribute('data-sestep'), 10) === draft.stepCount);
+        });
+        getEl('se-row-s2').style.display = draft.stepCount >= 2 ? 'grid' : 'none';
+        getEl('se-row-s3').style.display = draft.stepCount >= 3 ? 'grid' : 'none';
+        w1Inp.disabled = (draft.stepCount === 1);
+        if (draft.stepCount === 1) {
+          draft.w1Str = '100';
+          w1Inp.value = '100';
+        }
+        getEl('se-wbasis-wrap').style.display = draft.stepCount > 1 ? 'inline-flex' : 'none';
+
+        const s1OrderBtn = getEl('btn-se-s1order');
+        if (s1OrderBtn) {
+          s1OrderBtn.textContent = (isFa ? 'پله ۱: ' : 'Step 1: ') + (draft.step1OrderType === 'MARKET' ? (isFa ? 'مارکت' : 'Market') : (isFa ? 'لیمیت' : 'Limit'));
+          s1OrderBtn.classList.toggle('active', draft.step1OrderType === 'MARKET');
+        }
+        const wbBtn = getEl('btn-se-wbasis');
+        if (wbBtn) {
+          wbBtn.textContent = (isFa ? 'مبنا: ' : 'Basis: ') + (draft.weightBasis === 'COIN' ? (isFa ? 'ارزی' : 'Coin') : 'USDT');
+        }
+
+        // Weight sum badge & quick weight presets
+        const wSum = draft.stepCount === 1 ? 100 : (draft.stepCount === 2 ? (toNum(draft.w1Str) + toNum(draft.w2Str)) : (toNum(draft.w1Str) + toNum(draft.w2Str) + toNum(draft.w3Str)));
+        const wOk = Math.abs(wSum - 100) < 0.05;
+        const wSumBtn = getEl('btn-se-wsum');
+        if (wSumBtn) {
+          wSumBtn.textContent = wOk ? '100% ✓' : (formatRawPrice(wSum) + '% · ' + (isFa ? 'تنظیم ۱۰۰٪' : 'Fix 100%'));
+          wSumBtn.className = 'se-pill-btn mono ' + (wOk ? 'active' : 'warn');
+        }
+
+        const wPresetsBar = getEl('se-wpresets-bar');
+        if (wPresetsBar) {
+          if (draft.stepCount === 1) {
+            wPresetsBar.style.display = 'none';
+          } else {
+            wPresetsBar.style.display = 'flex';
+            const presets = draft.stepCount === 2
+              ? [
+                  { lbl: isFa ? 'برابر (50/50)' : 'Equal 50/50', w: [50, 50] },
+                  { lbl: isFa ? 'پله‌ای (40/60)' : 'Step 40/60', w: [40, 60] },
+                  { lbl: isFa ? 'محافظه‌کار (30/70)' : 'Safe 30/70', w: [30, 70] }
+                ]
+              : [
+                  { lbl: isFa ? 'برابر (33/33/34)' : 'Equal', w: [33.3, 33.3, 33.4] },
+                  { lbl: isFa ? 'پله‌ای (20/30/50)' : '20/30/50', w: [20, 30, 50] },
+                  { lbl: isFa ? 'مارتینگل (15/25/60)' : '15/25/60', w: [15, 25, 60] }
+                ];
+            wPresetsBar.innerHTML = presets.map(function (pr, idx) {
+              return '<button type="button" class="se-pill-btn" data-sewpr="' + idx + '">' + pr.lbl + '</button>';
+            }).join('');
+            Array.from(wPresetsBar.querySelectorAll('[data-sewpr]')).forEach(function (pb) {
+              pb.addEventListener('click', function () {
+                const pr = presets[parseInt(pb.getAttribute('data-sewpr'), 10)];
+                if (!pr) return;
+                draft.w1Str = String(pr.w[0]); w1Inp.value = draft.w1Str;
+                draft.w2Str = String(pr.w[1]); w2Inp.value = draft.w2Str;
+                if (pr.w[2] !== undefined) { draft.w3Str = String(pr.w[2]); w3Inp.value = draft.w3Str; }
+                syncAllCompactUI();
+              });
+            });
           }
         }
 
-        if (!activeItem.snapshot || typeof activeItem.snapshot !== 'object') {
-          activeItem.snapshot = {};
+        // Take-Profit controls
+        Array.from(overlay.querySelectorAll('[data-setpmode]')).forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-setpmode') === draft.tpMode);
+        });
+        getEl('se-tp-single-wrap').style.display = draft.tpMode === 'SINGLE' ? 'block' : 'none';
+        getEl('se-tp-multi-wrap').style.display = draft.tpMode === 'MULTI' ? 'flex' : 'none';
+        const tpFeeBtn = getEl('btn-se-tpfee');
+        if (tpFeeBtn) tpFeeBtn.textContent = draft.tpExitFeeType === 'TAKER' ? 'Exit: Taker' : 'Exit: Maker';
+        const tpRemBtn = getEl('btn-se-tprem');
+        if (tpRemBtn) {
+          tpRemBtn.textContent = draft.tpRemainderMode === 'OPEN_RUNNER'
+            ? (isFa ? 'باقی‌مانده: باز بماند' : 'Rem: Open Runner')
+            : (isFa ? 'باقی‌مانده: استاپ روی BE' : 'Rem: Move SL to BE');
         }
-        activeItem.snapshot.pairSymbol = newPair;
-        activeItem.snapshot.tradeType = draft.tradeType;
-        activeItem.snapshot.exchange = newEx;
-        activeItem.snapshot.riskUsdtStr = newRiskStr;
-        activeItem.snapshot.targetLiqStr = newLiqStr;
-        activeItem.snapshot.stepCount = draft.stepCount;
-        activeItem.snapshot.tpPriceStr = newTpStr;
+
+        // Advanced Futures controls
+        getEl('se-mmr-col').style.display = isSp ? 'none' : 'block';
+        getEl('se-fut-adv-wrap').style.display = isSp ? 'none' : 'flex';
+        getEl('se-intlev-wrap').style.display = isIso ? 'block' : 'none';
+        getEl('se-maxlev-val').textContent = Math.round(draft.maxLeverage) + 'x';
+        Array.from(overlay.querySelectorAll('[data-seintlev]')).forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-seintlev') === draft.intLevMode);
+        });
+        Array.from(overlay.querySelectorAll('[data-secap]')).forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-secap') === draft.capSolverChoice);
+        });
+
+        // Run Exact Calculator Engine Offline!
+        latestEval = evaluateCompactCalcDraft(draft);
+        const r = latestEval.res;
+        const v = latestEval.valInfo;
+        const tpInf = latestEval.tpInfo;
+
+        const subEl = getEl('se-live-subtitle');
+        const pSym = String(draft.pairSymbol || '').trim().toUpperCase();
+        const dirWord = isSp ? 'SPOT 1x' : (draft.tradeType + ' · ' + (r ? (r.execIntLev + 'x') : '—'));
+        subEl.textContent = (pSym ? (pSym + ' · ') : '') + dirWord + ' · ' + (draft.exchange === 'Custom' && isFa ? 'سفارشی' : draft.exchange);
+        subEl.style.color = isSp ? 'var(--cyan)' : (draft.tradeType === 'LONG' ? 'var(--emerald-bright)' : 'var(--ruby-bright)');
+
+        const stopLblOut = getEl('se-out-stop-lbl');
+        const statusLine = getEl('se-status-line');
+        const tpBadge = getEl('se-tp-live-badge');
+        const tpMultiLive = getEl('se-tpmulti-live');
+
+        if (r) {
+          const usesSl = Boolean(r.isSpot || r.mode === 'CLASSIC_SL' || r.requiresManualSl);
+          const stopPx = usesSl ? (r.recommendedSlPrice || r.targetStop) : r.actualLiqPrice;
+          if (stopLblOut) stopLblOut.textContent = usesSl ? (isFa ? 'حد ضرر' : 'Stop') : (isFa ? 'لیکوئید' : 'Liq');
+          getEl('se-out-lev').textContent = r.isSpot ? '1x' : (r.execIntLev + 'x');
+          getEl('se-out-avg').textContent = formatDisplayNum(r.avgEntry) + '$';
+          getEl('se-out-stop').textContent = formatDisplayNum(stopPx) + '$';
+          getEl('se-out-size').textContent = formatDisplayNum(r.finalNotional, 2) + '$';
+
+          if (tpInf) {
+            const tpTxt = (tpInf.netProfit >= 0 ? '+' : '') + formatDisplayNum(tpInf.netProfit, 2) + '$ (1:' + tpInf.rr.toFixed(2) + ')';
+            if (tpBadge) { tpBadge.textContent = tpTxt; tpBadge.style.color = tpInf.netProfit >= 0 ? 'var(--emerald-bright)' : 'var(--ruby-bright)'; }
+            if (tpMultiLive) tpMultiLive.textContent = tpTxt;
+          } else {
+            if (tpBadge) { tpBadge.textContent = isFa ? 'حد سود تنظیم نشده' : 'No TP set'; tpBadge.style.color = 'var(--text-muted)'; }
+            if (tpMultiLive) tpMultiLive.textContent = '—';
+          }
+
+          statusLine.style.display = 'flex';
+          if (r.prematureDanger) {
+            statusLine.className = 'se-status-line warn';
+            statusLine.textContent = isFa ? '⚠️ هشدار: احتمال لیکوئید پیش از پر شدن پله‌های بعدی!' : '⚠️ Warning: Premature liquidation risk before next step fills!';
+          } else if (r.cappedByMaxLev) {
+            statusLine.className = 'se-status-line warn';
+            statusLine.textContent = isFa ? ('⚠️ اهرم روی سقف صرافی (' + r.execIntLev + 'x) محدود شد.') : ('⚠️ Capped at exchange max leverage (' + r.execIntLev + 'x).');
+          } else {
+            statusLine.className = 'se-status-line';
+            statusLine.textContent = isFa
+              ? ('✓ محاسبه آماده ذخیره · مقدار کل: ' + formatDisplayNum(r.finalQty, 4) + (tpInf ? (' · R:R 1:' + tpInf.rr.toFixed(2)) : ''))
+              : ('✓ Ready to save · Qty: ' + formatDisplayNum(r.finalQty, 4) + (tpInf ? (' · R:R 1:' + tpInf.rr.toFixed(2)) : ''));
+          }
+        } else {
+          getEl('se-out-lev').textContent = '—';
+          getEl('se-out-avg').textContent = '—';
+          getEl('se-out-stop').textContent = '—';
+          getEl('se-out-size').textContent = '—';
+          if (tpBadge) tpBadge.textContent = '—';
+          if (tpMultiLive) tpMultiLive.textContent = '—';
+          statusLine.style.display = 'flex';
+          statusLine.className = 'se-status-line err';
+          const errMsg = (v && v.errors && v.errors.length > 0)
+            ? v.errors[0]
+            : (!wOk ? (isFa ? 'جمع درصد پله‌ها باید دقیقاً ۱۰۰٪ باشد.' : 'Step weights must sum to 100%.') : (isFa ? 'مقادیر را کامل وارد کنید.' : 'Please complete valid inputs.'));
+          statusLine.textContent = '⚠️ ' + errMsg;
+        }
+      };
+
+      // Close handlers
+      overlay.onclick = function (ev) { if (ev.target === overlay) closeJournalModal(false); };
+      getEl('btn-se-modal-x').addEventListener('click', function () { closeJournalModal(false); });
+      getEl('btn-se-cancel').addEventListener('click', function () { closeJournalModal(false); });
+
+      // Market / Direction / Protection / Steps / TP Mode / Advanced Toggles
+      Array.from(overlay.querySelectorAll('[data-semkt]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          draft.marketType = b.getAttribute('data-semkt');
+          const exObj = allExchanges.find(function (x) { return x.id === draft.exchange; });
+          if (draft.marketType === 'SPOT') {
+            draft.tradeType = 'LONG';
+            draft.protectionMode = 'CLASSIC_SL';
+            draft.maxLeverage = 1;
+            if (exObj && !exObj.isCustom) {
+              draft.makerFeeStr = exObj.spotMaker || '0.10';
+              draft.takerFeeStr = exObj.spotTaker || '0.10';
+              draft.mmrRateStr = '0';
+              makerInp.value = draft.makerFeeStr;
+              takerInp.value = draft.takerFeeStr;
+              mmrInp.value = draft.mmrRateStr;
+            }
+          } else {
+            draft.maxLeverage = (exObj && exObj.maxLev) ? exObj.maxLev : 125;
+            maxLevSlider.value = String(draft.maxLeverage);
+            if (exObj && !exObj.isCustom) {
+              draft.makerFeeStr = exObj.maker || '0.02';
+              draft.takerFeeStr = exObj.taker || '0.05';
+              draft.mmrRateStr = exObj.mmr || '0.4';
+              makerInp.value = draft.makerFeeStr;
+              takerInp.value = draft.takerFeeStr;
+              mmrInp.value = draft.mmrRateStr;
+            }
+          }
+          syncAllCompactUI();
+        });
+      });
+
+      Array.from(overlay.querySelectorAll('[data-sedir]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          draft.tradeType = b.getAttribute('data-sedir');
+          syncAllCompactUI();
+        });
+      });
+
+      Array.from(overlay.querySelectorAll('[data-seprot]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          draft.protectionMode = b.getAttribute('data-seprot');
+          syncAllCompactUI();
+        });
+      });
+
+      exSel.addEventListener('change', function () {
+        draft.exchange = exSel.value;
+        const exObj = allExchanges.find(function (x) { return x.id === draft.exchange; });
+        if (exObj && !exObj.isCustom) {
+          if (draft.marketType === 'SPOT') {
+            draft.makerFeeStr = exObj.spotMaker || '0.10';
+            draft.takerFeeStr = exObj.spotTaker || '0.10';
+            draft.mmrRateStr = '0';
+          } else {
+            draft.makerFeeStr = exObj.maker || '0.02';
+            draft.takerFeeStr = exObj.taker || '0.05';
+            draft.mmrRateStr = exObj.mmr || '0.4';
+            if (exObj.maxLev) {
+              draft.maxLeverage = exObj.maxLev;
+              maxLevSlider.value = String(draft.maxLeverage);
+            }
+          }
+          makerInp.value = draft.makerFeeStr;
+          takerInp.value = draft.takerFeeStr;
+          mmrInp.value = draft.mmrRateStr;
+        }
+        syncAllCompactUI();
+      });
+
+      Array.from(overlay.querySelectorAll('[data-seslip]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          draft.slippageStr = b.getAttribute('data-seslip');
+          slipInp.value = draft.slippageStr;
+          syncAllCompactUI();
+        });
+      });
+
+      Array.from(overlay.querySelectorAll('[data-sestep]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          const nextSc = parseInt(b.getAttribute('data-sestep'), 10) || 1;
+          if (nextSc !== draft.stepCount) {
+            draft.stepCount = nextSc;
+            if (nextSc === 1) {
+              draft.w1Str = '100'; w1Inp.value = '100';
+            } else if (nextSc === 2) {
+              const s2 = toNum(draft.w1Str) + toNum(draft.w2Str);
+              if (Math.abs(s2 - 100) > 0.1 || toNum(draft.w2Str) <= 0) {
+                draft.w1Str = '40'; draft.w2Str = '60';
+                w1Inp.value = '40'; w2Inp.value = '60';
+              }
+            } else if (nextSc === 3) {
+              const s3 = toNum(draft.w1Str) + toNum(draft.w2Str) + toNum(draft.w3Str);
+              if (Math.abs(s3 - 100) > 0.1 || toNum(draft.w3Str) <= 0) {
+                draft.w1Str = '20'; draft.w2Str = '30'; draft.w3Str = '50';
+                w1Inp.value = '20'; w2Inp.value = '30'; w3Inp.value = '50';
+              }
+            }
+          }
+          syncAllCompactUI();
+        });
+      });
+
+      getEl('btn-se-s1order').addEventListener('click', function () {
+        draft.step1OrderType = draft.step1OrderType === 'MARKET' ? 'LIMIT' : 'MARKET';
+        syncAllCompactUI();
+      });
+
+      getEl('btn-se-wbasis').addEventListener('click', function () {
+        draft.weightBasis = draft.weightBasis === 'COIN' ? 'USDT' : 'COIN';
+        syncAllCompactUI();
+      });
+
+      getEl('btn-se-wsum').addEventListener('click', function () {
+        if (draft.stepCount === 2) {
+          const w1 = toNum(draft.w1Str), w2 = toNum(draft.w2Str), sm = w1 + w2;
+          if (sm > 0) {
+            const n1 = Math.round((w1 / sm) * 1000) / 10;
+            draft.w1Str = String(n1); draft.w2Str = String(Math.round((100 - n1) * 10) / 10);
+          } else { draft.w1Str = '50'; draft.w2Str = '50'; }
+          w1Inp.value = draft.w1Str; w2Inp.value = draft.w2Str;
+        } else if (draft.stepCount === 3) {
+          const w1 = toNum(draft.w1Str), w2 = toNum(draft.w2Str), w3 = toNum(draft.w3Str), sm = w1 + w2 + w3;
+          if (sm > 0) {
+            const n1 = Math.round((w1 / sm) * 1000) / 10;
+            const n2 = Math.round((w2 / sm) * 1000) / 10;
+            draft.w1Str = String(n1); draft.w2Str = String(n2); draft.w3Str = String(Math.max(0, Math.round((100 - n1 - n2) * 10) / 10));
+          } else { draft.w1Str = '20'; draft.w2Str = '30'; draft.w3Str = '50'; }
+          w1Inp.value = draft.w1Str; w2Inp.value = draft.w2Str; w3Inp.value = draft.w3Str;
+        }
+        syncAllCompactUI();
+      });
+
+      Array.from(overlay.querySelectorAll('[data-setpmode]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          draft.tpMode = b.getAttribute('data-setpmode');
+          syncAllCompactUI();
+        });
+      });
+
+      getEl('btn-se-tpfee').addEventListener('click', function () {
+        draft.tpExitFeeType = draft.tpExitFeeType === 'TAKER' ? 'MAKER' : 'TAKER';
+        syncAllCompactUI();
+      });
+
+      getEl('btn-se-tprem').addEventListener('click', function () {
+        draft.tpRemainderMode = draft.tpRemainderMode === 'OPEN_RUNNER' ? 'BE_STOP' : 'OPEN_RUNNER';
+        syncAllCompactUI();
+      });
+
+      getEl('btn-se-adv-toggle').addEventListener('click', function () {
+        advOpen = !advOpen;
+        getEl('se-adv-body').style.display = advOpen ? 'flex' : 'none';
+        getEl('se-adv-chev').textContent = advOpen ? '▴' : '▾';
+      });
+
+      maxLevSlider.addEventListener('input', function () {
+        draft.maxLeverage = parseInt(maxLevSlider.value, 10) || 1;
+        syncAllCompactUI();
+      });
+
+      Array.from(overlay.querySelectorAll('[data-seintlev]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          draft.intLevMode = b.getAttribute('data-seintlev');
+          syncAllCompactUI();
+        });
+      });
+
+      Array.from(overlay.querySelectorAll('[data-secap]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          draft.capSolverChoice = b.getAttribute('data-secap');
+          syncAllCompactUI();
+        });
+      });
+
+      lotChk.addEventListener('change', function () {
+        draft.lotRoundingEnabled = lotChk.checked;
+        syncAllCompactUI();
+      });
+
+      // Live Input bindings
+      pairInp.addEventListener('input', function () {
+        draft.pairSymbol = String(pairInp.value || '').trim().toUpperCase().replace(/[^A-Z0-9._/-]/g, '');
+        syncAllCompactUI();
+      });
+
+      const bindDec = function (inp, key) {
+        if (!inp) return;
+        inp.addEventListener('input', function () {
+          const clean = sanitizeDecimal(inp.value);
+          if (inp.value !== clean) inp.value = clean;
+          draft[key] = clean;
+          syncAllCompactUI();
+        });
+      };
+      bindDec(riskInp, 'riskUsdtStr');
+      bindDec(liqInp, 'targetLiqStr');
+      bindDec(slipInp, 'slippageStr');
+      bindDec(p1Inp, 'p1Str'); bindDec(w1Inp, 'w1Str');
+      bindDec(p2Inp, 'p2Str'); bindDec(w2Inp, 'w2Str');
+      bindDec(p3Inp, 'p3Str'); bindDec(w3Inp, 'w3Str');
+      bindDec(tpInp, 'tpPriceStr');
+      bindDec(tp1Inp, 'tp1Str'); bindDec(tp1pInp, 'tp1PctStr');
+      bindDec(tp2Inp, 'tp2Str'); bindDec(tp2pInp, 'tp2PctStr');
+      bindDec(tp3Inp, 'tp3Str'); bindDec(tp3pInp, 'tp3PctStr');
+      bindDec(makerInp, 'makerFeeStr');
+      bindDec(takerInp, 'takerFeeStr');
+      bindDec(mmrInp, 'mmrRateStr');
+
+      // Save & Recalculate with exact calculator outputs
+      getEl('btn-se-save').addEventListener('click', function () {
+        const evalRes = evaluateCompactCalcDraft(draft);
+        if (!evalRes || !evalRes.res) {
+          const errTxt = (evalRes && evalRes.valInfo && evalRes.valInfo.errors && evalRes.valInfo.errors[0])
+            ? evalRes.valInfo.errors[0]
+            : (isFa ? 'لطفاً مقادیر معتبر (ریسک، قیمت ورود، حد ضرر و جمع درصد ۱۰۰٪) را بررسی کنید.' : 'Please enter valid setup inputs (Risk, Prices, Stop/Liq & 100% weights).');
+          showToast(errTxt);
+          return;
+        }
+        const r = evalRes.res;
+        const tpInf = evalRes.tpInfo;
+        const isSpSave = Boolean(r.isSpot);
+        const usesManualSl = Boolean(isSpSave || r.mode === 'CLASSIC_SL' || r.requiresManualSl);
+        const savedStopPx = usesManualSl ? (r.recommendedSlPrice || r.targetStop) : r.actualLiqPrice;
+
+        const savedStepsData = (r.steps || []).map(function (st, idx) {
+          const fr = ((idx === 0 && draft.step1OrderType === 'MARKET') || st.isCrossedTaker) ? r.takerFee : r.makerFee;
+          return {
+            index: st.index || (idx + 1),
+            price: Number(st.price),
+            qty: Number(st.qty),
+            usdt: Number(st.usdt.toFixed(4)),
+            fee: Number((st.usdt * fr).toFixed(6)),
+            margin: Number((isSpSave ? st.usdt : (st.marginCost !== undefined ? st.marginCost : (st.usdt / r.execIntLev))).toFixed(6))
+          };
+        });
+        let runFeeAcc = 0;
+        const savedStagesData = (r.stages || []).map(function (sg, idx) {
+          const stInfo = savedStepsData[idx] || { fee: 0, usdt: 0 };
+          runFeeAcc += stInfo.fee;
+          const isLastStg = (idx === (r.stages.length - 1));
+          const stgMargin = isSpSave
+            ? sg.cumUsdt
+            : ((isLastStg && r.manualAddMargin > 0) ? (sg.cumUsdt / r.execIntLev + r.manualAddMargin) : (sg.cumUsdt / r.execIntLev));
+          return {
+            stepIndex: sg.stepIndex || (idx + 1),
+            cumAvg: Number(sg.cumAvg),
+            cumCoins: Number(sg.cumCoins),
+            cumUsdt: Number(sg.cumUsdt.toFixed(4)),
+            cumEntryFee: Number(runFeeAcc.toFixed(6)),
+            stageMargin: Number(stgMargin.toFixed(6)),
+            stageLiq: Number(sg.stageLiq || 0),
+            stageSlLoss: Number(sg.stageSlLoss || 0)
+          };
+        });
+        const savedTpTargets = (tpInf && Array.isArray(tpInf.targets))
+          ? tpInf.targets.map(function (tg) { return { index: tg.index, price: Number(tg.price), pct: Number(tg.pct) }; })
+          : [];
+
+        activeItem.marketType = isSpSave ? 'SPOT' : 'FUTURES';
+        activeItem.pairSymbol = String(draft.pairSymbol || '').trim().toUpperCase().replace(/[^A-Z0-9._/-]/g, '');
+        activeItem.tradeType = isSpSave ? 'SPOT' : draft.tradeType;
+        activeItem.protectionMode = usesManualSl ? 'CLASSIC_SL' : 'ISO_SHIELD';
+        activeItem.requiresManualSl = Boolean(r.requiresManualSl);
+        activeItem.exchange = draft.exchange;
+        activeItem.execIntLev = isSpSave ? 1 : r.execIntLev;
+        activeItem.riskUsdtStr = draft.riskUsdtStr;
+        activeItem.avgStr = formatRawPrice(r.avgEntry);
+        activeItem.liqStr = formatRawPrice(savedStopPx);
+        activeItem.effectiveSl = Number(r.effectiveSl || 0);
+        activeItem.manualAddMargin = Number(r.manualAddMargin || 0);
+        activeItem.notionalNum = Number(r.finalNotional.toFixed(2));
+        activeItem.qtyNum = Number(r.finalQty.toFixed(6));
+        activeItem.entryFeeNum = Number(r.entryFeeTotal.toFixed(4));
+        activeItem.stepCount = draft.stepCount;
+        activeItem.stepsData = savedStepsData;
+        activeItem.stagesData = savedStagesData;
+        activeItem.tpMode = draft.tpMode;
+        activeItem.tpExitFeeType = draft.tpExitFeeType;
+        activeItem.tpRemainderMode = draft.tpRemainderMode;
+        activeItem.tpTargetsData = savedTpTargets;
+        activeItem.tpSummary = (tpInf && tpInf.targets && tpInf.targets.length > 0)
+          ? (tpInf.mode === 'MULTI' && tpInf.targets.length > 1
+              ? tpInf.targets.map(function (tg) { return 'TP' + tg.index + ':' + formatRawPrice(tg.price); }).join(' / ')
+              : formatRawPrice(tpInf.tpPrice))
+          : '';
+        activeItem.tpRrStr = (tpInf && tpInf.rr > 0) ? ('1:' + tpInf.rr.toFixed(2)) : '';
+
+        activeItem.snapshot = Object.assign({}, activeItem.snapshot || {}, {
+          pairSymbol: activeItem.pairSymbol,
+          tradeType: isSpSave ? 'LONG' : draft.tradeType,
+          protectionMode: draft.protectionMode,
+          intLevMode: draft.intLevMode,
+          capSolverChoice: draft.capSolverChoice,
+          exchange: draft.exchange,
+          makerFeeStr: draft.makerFeeStr,
+          takerFeeStr: draft.takerFeeStr,
+          mmrRateStr: draft.mmrRateStr,
+          slippageStr: draft.slippageStr,
+          step1OrderType: draft.step1OrderType,
+          maxLeverage: draft.maxLeverage,
+          lotRoundingEnabled: draft.lotRoundingEnabled,
+          riskUsdtStr: draft.riskUsdtStr,
+          targetLiqStr: draft.targetLiqStr,
+          stepCount: draft.stepCount,
+          weightBasis: draft.weightBasis,
+          p1Str: draft.p1Str, w1Str: draft.w1Str,
+          p2Str: draft.p2Str, w2Str: draft.w2Str,
+          p3Str: draft.p3Str, w3Str: draft.w3Str,
+          tpPriceStr: draft.tpPriceStr,
+          tpMode: draft.tpMode,
+          tpExitFeeType: draft.tpExitFeeType,
+          tpRemainderMode: draft.tpRemainderMode,
+          tp1Str: draft.tp1Str, tp1PctStr: draft.tp1PctStr,
+          tp2Str: draft.tp2Str, tp2PctStr: draft.tp2PctStr,
+          tp3Str: draft.tp3Str, tp3PctStr: draft.tp3PctStr
+        });
+
+        // Keep journal filledSteps & actualAvg cleanly synchronized
+        const jNorm = getNormalizedJournal(activeItem);
+        const clampedFill = Math.max(1, Math.min(draft.stepCount, parseInt(jNorm.filledSteps, 10) || draft.stepCount));
+        jNorm.filledSteps = String(clampedFill);
+        const updStg = savedStagesData[clampedFill - 1];
+        if (updStg) {
+          jNorm.actualAvg = formatRawPrice(updStg.cumAvg);
+          jNorm.actualNotional = String(Number(updStg.cumUsdt.toFixed(2)));
+        }
+        activeItem.journal = jNorm;
 
         persistSavedSetups();
         closeJournalModal(false);
         renderSavedSetupsView();
-        showToast(isFa ? 'پارامترهای ستاپ با موفقیت ویرایش شد!' : 'Setup parameters updated!');
+        showToast(isFa ? 'ستاپ با تمام پارامترها بازمحاسبه و ذخیره شد!' : 'Setup recalculated & saved!');
       });
-      a11yModalController.activate('JOURNAL_MODAL', overlay, document.getElementById('setup-edit-modal-card'), document.getElementById('inp-se-pair'), function () { closeJournalModal(false); });
+
+      syncAllCompactUI();
+      a11yModalController.activate('JOURNAL_MODAL', overlay, getEl('setup-edit-modal-card'), pairInp, function () { closeJournalModal(false); });
     }
 
     function renderSavedSetupsView() {
@@ -36032,10 +38066,30 @@
               const rMult = (Number.isFinite(pnlNum) && riskNum > 0) ? (pnlNum / riskNum) : NaN;
               const pnlBadgeCol = Number.isFinite(pnlNum) ? (pnlNum > 0 ? 'var(--emerald-bright)' : (pnlNum < 0 ? 'var(--ruby-bright)' : 'var(--cyan)')) : 'var(--text-muted)';
               const isPendingDel = (state.journalPendingDeleteId === it.id);
-              const stepsTxt = isFa ? (toFaDigits(it.stepCount) + ' پله') : (it.stepCount + (Number(it.stepCount) === 1 ? ' step' : ' steps'));
+              const tModel = buildJournalTradeModel(it);
+              const filledNum = Math.max(1, Math.min(tModel.sc, parseInt(j.filledSteps, 10) || tModel.sc));
+              const activeStg = tModel.getStage(filledNum);
+              const isPartialFilled = (tModel.sc > 1 && j.status !== 'OPEN' && j.status !== 'CANCELED' && filledNum < tModel.sc);
+              const dispAvgStr = (j.actualAvg && j.status !== 'OPEN')
+                ? formatDisplayNum(toNum(j.actualAvg))
+                : formatDisplayNum(activeStg ? activeStg.cumAvg : toNum(it.avgStr));
+              const dispStopStr = formatDisplayNum(activeStg ? activeStg.stageStopPrice : toNum(it.liqStr));
+              const stopLblCard = tModel.usesManualSl ? (isFa ? 'حد ضرر' : 'Stop Loss') : (isFa ? 'لیکوئید' : 'Liq');
+              const stepsBadgeTxt = isPartialFilled
+                ? (isFa ? (toFaDigits(filledNum) + ' از ' + toFaDigits(tModel.sc) + ' پله') : (filledNum + '/' + tModel.sc + ' filled'))
+                : (isFa ? (toFaDigits(tModel.sc) + ' پله') : (tModel.sc + (tModel.sc === 1 ? ' step' : ' steps')));
+
+              const isClosedCard = (j.status === 'WIN' || j.status === 'LOSS' || j.status === 'BE');
+              const midLbl = isClosedCard ? (isFa ? 'قیمت خروج' : 'Exit Price') : (isFa ? 'حد سود (TP)' : 'Take Profit');
+              const midVal = isClosedCard
+                ? (j.exitPrice ? (formatDisplayNum(toNum(j.exitPrice)) + '$') : '—')
+                : (it.tpSummary ? escapeHtml(it.tpSummary) : '—');
+              const midSub = isClosedCard
+                ? (Number.isFinite(rMult) ? ((rMult >= 0 ? '+' : '') + rMult.toFixed(2) + 'R') : '')
+                : (it.tpRrStr ? ('R:R ' + escapeHtml(it.tpRrStr)) : (isFa ? 'تنظیم نشده' : 'Not set'));
 
               return `
-                <article class="saved-card-wrap outcome-${stMeta.cls}" ${visIdx === 0 ? 'id="journal-first-card"' : ''}>
+                <article class="saved-card-wrap j-card-clean outcome-${stMeta.cls}" ${visIdx === 0 ? 'id="journal-first-card"' : ''}>
                   <div class="saved-card-head">
                     <div class="saved-card-title-group">
                       <div class="saved-card-top-line">
@@ -36051,76 +38105,44 @@
                       <span class="j-status-pill ${stMeta.cls}"><span class="jf-dot" style="background:${stMeta.dot};" aria-hidden="true"></span>${isFa ? stMeta.shortFa : stMeta.shortEn}</span>
                       ${Number.isFinite(pnlNum) ? `
                         <span class="saved-head-pnl mono" style="color:${pnlBadgeCol};">${pnlNum >= 0 ? '+' : ''}${formatDisplayNum(pnlNum, 2)}$</span>
-                      ` : ''}
+                      ` : `
+                        <span class="saved-head-pnl mono" style="color:var(--text-muted);font-size:10.8px;">${isFa ? 'ریسک ' : 'Risk '}${escapeHtml(it.riskUsdtStr)}$</span>
+                      `}
                     </div>
                   </div>
 
-                  <!-- Clean Structured Trade Parameters Grid -->
-                  <div class="saved-metrics-grid">
-                    <div class="sm-cell">
-                      <span class="sm-k">${isFa ? 'ریسک' : 'Risk'}</span>
-                      <span class="sm-v mono">${escapeHtml(it.riskUsdtStr)}$</span>
-                    </div>
+                  <!-- Clean 3-Column Summary Strip (Zero Clutter) -->
+                  <div class="j-card-metrics-3">
                     <div class="sm-cell">
                       <span class="sm-k">${isFa ? 'میانگین ورود' : 'Avg Entry'}</span>
-                      <span class="sm-v mono">${escapeHtml(it.avgStr)}$</span>
+                      <span class="sm-v mono">${dispAvgStr}$</span>
+                      <span class="sm-sub-tag ${isPartialFilled ? '' : 'is-muted'}">${stepsBadgeTxt}</span>
                     </div>
                     <div class="sm-cell">
-                      <span class="sm-k">${(isSpotIt || it.protectionMode === 'CLASSIC_SL' || (it.snapshot && it.snapshot.protectionMode === 'CLASSIC_SL')) ? (isFa ? 'حد ضرر' : 'Stop Loss') : (isFa ? 'لیکوئید' : 'Liq Price')}</span>
-                      <span class="sm-v mono" style="color:var(--ruby-bright);">${escapeHtml(it.liqStr)}$</span>
+                      <span class="sm-k">${midLbl}</span>
+                      <span class="sm-v mono" style="color:${isClosedCard ? '#FFFFFF' : 'var(--emerald-bright)'};">${midVal}</span>
+                      ${midSub ? `<span class="sm-sub-tag ${isClosedCard ? '' : 'is-muted'}" style="${isClosedCard && Number.isFinite(rMult) ? ('color:' + pnlBadgeCol + ';') : ''}">${midSub}</span>` : ''}
                     </div>
                     <div class="sm-cell">
-                      <span class="sm-k">${isFa ? 'پله ورود' : 'Steps'}</span>
-                      <span class="sm-v">${stepsTxt}</span>
+                      <span class="sm-k">${stopLblCard}</span>
+                      <span class="sm-v mono" style="color:var(--ruby-bright);">${dispStopStr}$</span>
+                      <span class="sm-sub-tag is-muted mono">${isFa ? 'ریسک ' : 'Risk '}${escapeHtml(it.riskUsdtStr)}$</span>
                     </div>
                   </div>
 
-                  ${it.tpSummary ? `
-                    <div class="saved-tp-strip">
-                      <span class="saved-tp-k">${isFa ? 'حد سود (TP):' : 'Take Profit:'}</span>
-                      <strong class="mono saved-tp-v">${escapeHtml(it.tpSummary)}${it.tpRrStr ? ' (' + escapeHtml(it.tpRrStr) + ')' : ''}</strong>
-                    </div>
-                  ` : ''}
-
-                  ${hasLoggedDetails ? `
-                    <div class="journal-logged-summary">
-                      <div class="journal-metrics-inline">
-                        ${Number.isFinite(pnlNum) ? `
-                          <span class="j-log-kv">
-                            <span class="j-log-k">${isFa ? 'نتیجه واقعی:' : 'Realized:'}</span>
-                            <strong class="mono" style="color:${pnlBadgeCol};">${pnlNum >= 0 ? '+' : ''}${formatDisplayNum(pnlNum, 2)}$</strong>
-                            ${Number.isFinite(rMult) ? `<strong class="mono" style="color:${pnlBadgeCol};font-size:10.5px;">(${rMult >= 0 ? '+' : ''}${rMult.toFixed(2)}R)</strong>` : ''}
-                          </span>
-                        ` : ''}
-                        ${j.exitPrice ? `
-                          <span class="j-log-kv">
-                            <span class="j-log-k">${isFa ? 'قیمت خروج:' : 'Exit:'}</span>
-                            <strong class="mono" style="color:#FFFFFF;">${escapeHtml(j.exitPrice)}$</strong>
-                          </span>
-                        ` : ''}
-                        ${j.filledSteps ? `
-                          <span class="j-log-kv">
-                            <span class="j-log-k">${isFa ? 'پله پرشده:' : 'Filled:'}</span>
-                            <strong class="mono" style="color:var(--text-secondary);">${escapeHtml(j.filledSteps)}/${Math.max(parseInt(it.stepCount || 1, 10), parseInt(j.filledSteps || 1, 10))}</strong>
-                          </span>
-                        ` : ''}
-                        ${j.emotion ? `<span class="j-emo-tag">${escapeHtml(getEmotionLabel(j.emotion))}</span>` : ''}
-                      </div>
-                      ${j.note ? `<div class="journal-note-quote">${escapeHtml(j.note)}</div>` : ''}
+                  ${(j.emotion || j.note) ? `
+                    <div class="j-card-note-bar">
+                      ${j.emotion ? `<span class="j-emo-tag">${escapeHtml(getEmotionLabel(j.emotion))}</span>` : ''}
+                      ${j.note ? `<span class="j-card-note-txt">${escapeHtml(j.note)}</span>` : ''}
                     </div>
                   ` : ''}
 
                   <div class="saved-card-actions">
                     <button type="button" class="btn-icon saved-log-btn ${j.status === 'OPEN' ? 'is-primary-log' : ''}" data-journalid="${it.id}">
                       ${logOutcomeSvg}
-                      <span>${hasLoggedDetails ? (isFa ? 'ویرایش نتیجه' : 'Edit Outcome') : (isFa ? 'ثبت نتیجه معامله' : 'Log Outcome')}</span>
+                      <span>${j.status === 'OPEN' ? (isFa ? '⚡ ثبت اتفاق معامله' : '⚡ Log Outcome') : (isFa ? 'ویرایش نتیجه' : 'Edit Outcome')}</span>
                     </button>
-                    ${it.snapshot ? `
-                      <button type="button" class="btn-icon saved-icon-btn load-btn" data-loadsetupid="${it.id}" title="${isFa ? 'باز کردن در ماشین‌حساب' : 'Load into Calculator'}" aria-label="${isFa ? 'باز کردن در ماشین‌حساب' : 'Load into Calculator'}">
-                        ${loadCalcSvg}
-                      </button>
-                    ` : ''}
-                    <button type="button" class="btn-icon saved-icon-btn edit-btn" data-editsetupid="${it.id}" title="${isFa ? 'ویرایش پارامترها' : 'Edit setup parameters'}" aria-label="${isFa ? 'ویرایش پارامترها' : 'Edit setup parameters'}">
+                    <button type="button" class="btn-icon saved-icon-btn edit-btn" data-editsetupid="${it.id}" title="${isFa ? 'ویرایش کامل پارامترهای ستاپ (ماشین‌حساب)' : 'Edit full setup parameters (Calculator)'}" aria-label="${isFa ? 'ویرایش کامل پارامترهای ستاپ' : 'Edit full setup parameters'}">
                       ${editPencilSvg}
                     </button>
                     <button type="button" class="btn-icon saved-icon-btn del-btn ${isPendingDel ? 'is-confirming' : ''}" data-delidx="${idx}" data-delid="${it.id}" title="${isFa ? (isPendingDel ? 'کلیک مجدد برای حذف قطعی' : 'حذف از ژورنال') : (isPendingDel ? 'Tap again to delete' : 'Delete trade')}" aria-label="${isFa ? 'حذف معامله' : 'Delete trade'}">
@@ -36213,16 +38235,7 @@
         });
       });
 
-      // Bind 1-Tap Load Setup Into Calculator
-      Array.from(host.querySelectorAll('[data-loadsetupid]')).forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const targetId = btn.getAttribute('data-loadsetupid');
-          const found = state.savedSetups.find(function (x) { return String(x.id) === String(targetId); });
-          if (found) loadSavedSetupIntoCalculator(found);
-        });
-      });
-
-      // Bind Quick-Edit Setup Parameters Popup via Pencil Icon
+      // Bind Compact Full-Calculator Setup Editor Popup via Pencil Icon
       Array.from(host.querySelectorAll('[data-editsetupid]')).forEach(function (b) {
         b.addEventListener('click', function () {
           state.journalPendingDeleteId = null;
@@ -40843,6 +42856,40 @@
         const isSpSave = Boolean(r.isSpot);
         const usesManualSl = Boolean(isSpSave || r.mode === 'CLASSIC_SL' || r.requiresManualSl);
         const savedStopPx = usesManualSl ? (r.recommendedSlPrice || r.targetStop) : r.actualLiqPrice;
+        const savedStepsData = (r.steps || []).map(function (st, idx) {
+          const fr = ((idx === 0 && state.step1OrderType === 'MARKET') || st.isCrossedTaker) ? r.takerFee : r.makerFee;
+          return {
+            index: st.index || (idx + 1),
+            price: Number(st.price),
+            qty: Number(st.qty),
+            usdt: Number(st.usdt.toFixed(4)),
+            fee: Number((st.usdt * fr).toFixed(6)),
+            margin: Number((isSpSave ? st.usdt : (st.marginCost !== undefined ? st.marginCost : (st.usdt / r.execIntLev))).toFixed(6))
+          };
+        });
+        let runFeeAcc = 0;
+        const savedStagesData = (r.stages || []).map(function (sg, idx) {
+          const stInfo = savedStepsData[idx] || { fee: 0, usdt: 0 };
+          runFeeAcc += stInfo.fee;
+          const isLastStg = (idx === (r.stages.length - 1));
+          const stgMargin = isSpSave
+            ? sg.cumUsdt
+            : ((isLastStg && r.manualAddMargin > 0) ? (sg.cumUsdt / r.execIntLev + r.manualAddMargin) : (sg.cumUsdt / r.execIntLev));
+          return {
+            stepIndex: sg.stepIndex || (idx + 1),
+            cumAvg: Number(sg.cumAvg),
+            cumCoins: Number(sg.cumCoins),
+            cumUsdt: Number(sg.cumUsdt.toFixed(4)),
+            cumEntryFee: Number(runFeeAcc.toFixed(6)),
+            stageMargin: Number(stgMargin.toFixed(6)),
+            stageLiq: Number(sg.stageLiq || 0),
+            stageSlLoss: Number(sg.stageSlLoss || 0)
+          };
+        });
+        const savedTpTargets = (r.tpInfo && Array.isArray(r.tpInfo.targets))
+          ? r.tpInfo.targets.map(function (tg) { return { index: tg.index, price: Number(tg.price), pct: Number(tg.pct) }; })
+          : [];
+
         state.savedSetups.unshift({
           id: Date.now(),
           createdAt: new Date().toISOString(),
@@ -40850,20 +42897,33 @@
           pairSymbol: state.pairSymbol || '',
           tradeType: isSpSave ? 'SPOT' : state.tradeType,
           protectionMode: usesManualSl ? 'CLASSIC_SL' : 'ISO_SHIELD',
+          requiresManualSl: Boolean(r.requiresManualSl),
           exchange: state.exchange,
           execIntLev: isSpSave ? 1 : r.execIntLev,
           riskUsdtStr: state.riskUsdtStr,
           avgStr: formatRawPrice(r.avgEntry),
           liqStr: formatRawPrice(savedStopPx),
+          effectiveSl: Number(r.effectiveSl || 0),
+          manualAddMargin: Number(r.manualAddMargin || 0),
           notionalNum: Number(r.finalNotional.toFixed(2)),
           qtyNum: Number(r.finalQty.toFixed(6)),
           entryFeeNum: Number(r.entryFeeTotal.toFixed(4)),
           stepCount: state.stepCount,
+          stepsData: savedStepsData,
+          stagesData: savedStagesData,
+          tpMode: state.tpMode,
+          tpExitFeeType: state.tpExitFeeType,
+          tpRemainderMode: state.tpRemainderMode,
+          tpTargetsData: savedTpTargets,
           journal: {
             status: 'OPEN',
             exitPrice: '',
             pnlUsdt: '',
             filledSteps: String(state.stepCount),
+            actualAvg: formatRawPrice(r.avgEntry),
+            actualNotional: Number(r.finalNotional.toFixed(2)).toString(),
+            exitPreset: 'OPEN',
+            tpHitLevel: '',
             emotion: '',
             note: '',
             closedAt: ''
@@ -41923,13 +43983,61 @@
         if (state.activeSubView !== 'SPOT') switchWorkspaceSubView('SPOT');
       });
 
-      // Mobile 4-Tab Bottom Navigation Bar
+      // Mobile 5-Tab Instagram-Style Bottom Navigation Bar + Quick Tools Sheet
       const mbnEl = document.getElementById('mobile-bottom-nav');
+      const mbnSheet = document.getElementById('mbn-tools-sheet');
+      const mbnBack = document.getElementById('mbn-tools-backdrop');
+
+      function closeMbnToolsSheet() {
+        if (mbnSheet) mbnSheet.classList.remove('open');
+        if (mbnBack) mbnBack.classList.remove('open');
+      }
+      window.__closeMbnToolsSheet = closeMbnToolsSheet;
+
+      function toggleMbnToolsSheet() {
+        if (!mbnSheet || !mbnBack) return;
+        const willOpen = !mbnSheet.classList.contains('open');
+        if (!willOpen) {
+          closeMbnToolsSheet();
+          return;
+        }
+        const toolIds = ['COINS', 'EXCHANGES', 'RECOMMENDED', 'GUIDE', 'ABOUT'];
+        const lblKeys = { COINS: 'tabCoins', EXCHANGES: 'tabExchanges', RECOMMENDED: 'tabRecommended', GUIDE: 'tabGuide', ABOUT: 'tabAbout' };
+        mbnSheet.innerHTML = toolIds.map(function (id) {
+          const isAct = (state.currentScreen === 'WORKSPACE' && state.activeSubView === id);
+          return '<button type="button" class="mbn-tool-opt' + (isAct ? ' active' : '') + '" data-toolsub="' + id + '">' +
+            uiIcon(getSubViewIconName(id), 15) +
+            '<span>' + escapeHtml(stripLeadEmoji(t(lblKeys[id]))) + '</span></button>';
+        }).join('');
+        Array.from(mbnSheet.querySelectorAll('.mbn-tool-opt')).forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            const sub = opt.getAttribute('data-toolsub');
+            closeMbnToolsSheet();
+            if (state.currentScreen !== 'WORKSPACE') navigateScreen('WORKSPACE', sub);
+            else switchWorkspaceSubView(sub);
+          });
+        });
+        mbnSheet.classList.add('open');
+        mbnBack.classList.add('open');
+      }
+
+      if (mbnBack) mbnBack.addEventListener('click', closeMbnToolsSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') closeMbnToolsSheet();
+      });
+
       if (mbnEl) {
         Array.from(mbnEl.querySelectorAll('.mbn-item')).forEach(function (btn) {
           btn.addEventListener('click', function () {
             const target = btn.getAttribute('data-mbn');
-            if (target === 'CALC') {
+            if (target === 'TOOLS') {
+              toggleMbnToolsSheet();
+              return;
+            }
+            closeMbnToolsSheet();
+            if (target === 'HOME') {
+              navigateScreen('MENU');
+            } else if (target === 'CALC') {
               const calcSub = state.lastCalcSubView || 'SIZER';
               if (state.currentScreen !== 'WORKSPACE') navigateScreen('WORKSPACE', calcSub);
               else switchWorkspaceSubView(calcSub);
@@ -41939,8 +44047,6 @@
             } else if (target === 'RESCUE') {
               if (state.currentScreen !== 'WORKSPACE') navigateScreen('WORKSPACE', 'RESCUE');
               else switchWorkspaceSubView('RESCUE');
-            } else if (target === 'MENU') {
-              navigateScreen('MENU');
             }
           });
         });
@@ -42273,7 +44379,7 @@
 
       // Expose Modular Testable Core API & Built-in Deterministic Self-Test Runner (Phase 3 Monolith Testability)
       window.TradeSizerCore = {
-        version: '4.0.87',
+        version: '4.0.90',
         math: {
           resolveFuturesRiskTier: resolveFuturesRiskTier,
           computeIsolatedLiqAtLev: computeIsolatedLiqAtLev,
